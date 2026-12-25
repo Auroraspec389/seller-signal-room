@@ -1,0 +1,6 @@
+Seller Signal Room simulated dataset. All data fictional; no real brands, marketplace names, logos, people, or company data.
+Cluster taxonomy (do not redefine): CL01 Sizing Confusion, CL02 Durability & Hardware, CL03 Packaging Damage, CL04 Instructions Unclear, CL05 Battery & Performance, CL06 Odor & Material, CL07 Compatibility, CL08 Delivery Expectation, CL09 Price & Value, CL10 Positive Delight.
+Product 2: fictional LED desk lamp, brand "LumaNest", model "GlowArc Mini", price $39.99, product_id P02.
+Output ONLY one ```csv code block, no preamble, no summary. Valid CSV, quote fields containing commas.
+Task: reviews CSV. Header: product_id,review_id,date,rating,title,body,cluster_id
+Exactly 25 reviews, review_id R101-R125, dates Nov-Dec 2026, realistic rating spread, at least 4 clusters, top problem cluster CL05 (flicker, dimming, short runtime) in at least 6 reviews. Body 1-2 sentences each.

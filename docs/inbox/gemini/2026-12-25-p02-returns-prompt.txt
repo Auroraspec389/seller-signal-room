@@ -1,0 +1,7 @@
+Seller Signal Room simulated dataset. All data fictional; no real brands, marketplace names, logos, people, or company data.
+Cluster taxonomy (do not redefine): CL01 Sizing Confusion, CL02 Durability & Hardware, CL03 Packaging Damage, CL04 Instructions Unclear, CL05 Battery & Performance, CL06 Odor & Material, CL07 Compatibility, CL08 Delivery Expectation, CL09 Price & Value, CL10 Positive Delight.
+Product 2: fictional LED desk lamp, brand "LumaNest", model "GlowArc Mini", price $39.99, product_id P02.
+Output ONLY one ```csv code block, no preamble, no summary. Valid CSV, quote fields containing commas.
+Task: return reasons CSV. Header: product_id,reason_id,reason_text,count,refund_total_usd,cluster_id
+Exactly 10 rows, reason_id RR11-RR20, refund_total_usd = count x 39.99 exactly (2 decimals), CL05 must be the largest return cluster by total count. Double-check every multiplication.
+Scale constraint: this is a small store sample like product P01. Each count must be between 2 and 16, total returns between 45 and 65. CL05 rows combined must be the largest cluster total but under 30.

@@ -1,0 +1,11 @@
+Continue the Seller Signal Room simulated dataset. All data fictional; no real brands, marketplace names, logos, people, or company data.
+
+Use this existing cluster taxonomy; do not redefine it:
+CL01 Sizing Confusion, CL02 Durability & Hardware, CL03 Packaging Damage, CL04 Instructions Unclear, CL05 Battery & Performance, CL06 Odor & Material, CL07 Compatibility, CL08 Delivery Expectation, CL09 Price & Value, CL10 Positive Delight.
+
+Product 2: fictional LED desk lamp, brand "LumaNest", model "GlowArc Mini", price $39.99, product_id P02.
+Deliver exactly 3 CSV sections, each in its own ```csv code block, headed SECTION 1 — REVIEWS, SECTION 2 — RETURN REASONS, SECTION 3 — AD SEARCH TERMS. No preamble, no closing summary.
+1. Reviews: header product_id,review_id,date,rating,title,body,cluster_id — exactly 25 reviews (review_id R101-R125) dated Nov-Dec 2026, realistic rating spread, at least 4 clusters, top problem cluster CL05 (Battery & Performance: flicker, dimming, short runtime) in at least 6 reviews.
+2. Return reasons: header product_id,reason_id,reason_text,count,refund_total_usd,cluster_id — exactly 10 rows (reason_id RR11-RR20), refund_total_usd = count x 39.99 exactly, CL05 must be the largest return cluster by count.
+3. Ad search terms: header product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id — exactly 20 rows (term_id T21-T40), intent in buy/compare/problem/accessory, revenue_usd = orders x 39.99 exactly, include zero-order problem terms mapped to CL05.
+Valid CSV only, quote fields containing commas. Double-check every multiplication before answering.
