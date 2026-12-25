@@ -1175,6 +1175,543 @@ window.SAMPLE_DATA = {
      "cluster_id": "CL10"
     }
    ]
+  },
+  {
+   "id": "P03",
+   "name": "PawKind ShedEase Pro",
+   "kind": "Silicone pet grooming brush",
+   "price": 16.95,
+   "reviews": [
+    {
+     "product_id": "P03",
+     "review_id": "R201",
+     "date": "2026-11-02",
+     "rating": "5",
+     "title": "Golden retriever approved",
+     "body": "Picks up an amazing amount of loose fur from my golden retriever. The silicone is soft and he actually sits still for grooming now.",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R202",
+     "date": "2026-11-04",
+     "rating": "2",
+     "title": "Much too large for cats",
+     "body": "This brush head is far too wide to comfortably brush my domestic shorthair cat. It might work for a large dog, but it is useless for smaller pets.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R203",
+     "date": "2026-11-06",
+     "rating": "3",
+     "title": "Pungent smell out of box",
+     "body": "Has a very strong chemical rubber smell right out of the plastic wrapper. It works alright on my spaniel, but I had to soak it in soapy water first.",
+     "cluster_id": "CL06"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R204",
+     "date": "2026-11-08",
+     "rating": "2",
+     "title": "Too small for big dogs",
+     "body": "The surface area is tiny and takes forever on my 85-pound German Shepherd. We need a much larger pad size for heavy-shedding breeds.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R205",
+     "date": "2026-11-11",
+     "rating": "5",
+     "title": "Great for short coats",
+     "body": "Works wonders on our beagle during bath time. Loosens all the dead undercoat and rinses clean very easily.",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R206",
+     "date": "2026-11-13",
+     "rating": "2",
+     "title": "Strap snapped quickly",
+     "body": "The rear hand strap tore right at the seam on our third brushing session. The silicone itself is gentle, but the hardware is poorly molded.",
+     "cluster_id": "CL02"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R207",
+     "date": "2026-11-15",
+     "rating": "3",
+     "title": "Slips off small hands",
+     "body": "The palm grip is too loose and kept sliding off my hand while brushing my terrier. Needs an adjustable strap option.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R208",
+     "date": "2026-11-18",
+     "rating": "3",
+     "title": "Hard to remove fur",
+     "body": "The packaging had zero instructions on how to peel the accumulated hair out. It took me ten minutes picking fur from between the nubs with a comb.",
+     "cluster_id": "CL04"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R209",
+     "date": "2026-11-20",
+     "rating": "4",
+     "title": "Helpful bath brush",
+     "body": "Really helps work shampoo down to the skin on my Labrador. My only minor gripe is that fur sticks stubbornly to the sides.",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R210",
+     "date": "2026-11-22",
+     "rating": "1",
+     "title": "Huge on toy breeds",
+     "body": "Completely dwarfs my five-pound Yorkie and scares him because it is so bulky. Definitely not sized appropriately for toy dogs.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R211",
+     "date": "2026-11-24",
+     "rating": "2",
+     "title": "Package arrived squashed",
+     "body": "The retail box was completely crushed flat inside the mailer bag. Luckily the silicone brush bounced back, but it looked terrible as a gift.",
+     "cluster_id": "CL03"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R212",
+     "date": "2026-11-26",
+     "rating": "2",
+     "title": "Tiny pad for giant breed",
+     "body": "Brushing my 110-pound Bernese mountain dog felt endless because the brush covers almost no ground. This is meant for medium pets at best.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R213",
+     "date": "2026-11-28",
+     "rating": "3",
+     "title": "Overpriced piece of rubber",
+     "body": "It removes some hair from my pug, but seventeen dollars feels steep for a basic slab of molded silicone.",
+     "cluster_id": "CL09"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R214",
+     "date": "2026-11-30",
+     "rating": "5",
+     "title": "Miracle worker on cat",
+     "body": "I was skeptical, but this deshedded my indoor cat in five minutes flat. She started purring the moment the silicone touched her back.",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R215",
+     "date": "2026-12-02",
+     "rating": "1",
+     "title": "Teeth tore off",
+     "body": "Several of the outer silicone teeth snapped off while working through minor tangles on my collie. Durability is extremely poor.",
+     "cluster_id": "CL02"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R216",
+     "date": "2026-12-04",
+     "rating": "3",
+     "title": "Too tight for large hands",
+     "body": "The grip band is tiny and cuts off circulation to my fingers after a few minutes of brushing our boxer. Sizing needs work.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R217",
+     "date": "2026-12-06",
+     "rating": "4",
+     "title": "Gentle on sensitive skin",
+     "body": "My rescue pitbull has sensitive skin and hates wire brushes, but this soft pad does not irritate him at all. Collects a good amount of dander.",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R218",
+     "date": "2026-12-08",
+     "rating": "2",
+     "title": "Sharp molding seams",
+     "body": "The edges of the brush have sharp flashing lines from the mold that scratched my rabbit's flank. Had to trim the excess silicone myself.",
+     "cluster_id": "CL06"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R219",
+     "date": "2026-12-10",
+     "rating": "2",
+     "title": "Awkward shape for cats",
+     "body": "The rigid oval design cannot contour around my cat's chin, neck, or slender legs. It is simply too bulky for feline grooming.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R220",
+     "date": "2026-12-12",
+     "rating": "5",
+     "title": "Husky hair magnet",
+     "body": "Pulls out massive tufts of undercoat during blowing season on our husky. Much gentler than metal rakes and leaves a glossy finish.",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R221",
+     "date": "2026-12-14",
+     "rating": "2",
+     "title": "No cleaning directions",
+     "body": "There were no clear cleaning instructions included, and running water does not dislodge the hair from the dense teeth. Quite frustrating to maintain.",
+     "cluster_id": "CL04"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R222",
+     "date": "2026-12-16",
+     "rating": "2",
+     "title": "Way too small for Mastiff",
+     "body": "Looks like a miniature toy against my English Mastiff. Brushing his back requires hundreds of passes because the pad is so compact.",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R223",
+     "date": "2026-12-17",
+     "rating": "5",
+     "title": "Corgi shedding controlled",
+     "body": "A total lifesaver for corgi glitter season. Takes out heaps of hair every morning without pulling on his sensitive rear haunches.",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R224",
+     "date": "2026-12-19",
+     "rating": "3",
+     "title": "Bristles bent after warm wash",
+     "body": "Rinsed it with warm tap water as instructed and several outer rows warped permanently. Still usable on my hound, but feels flimsy.",
+     "cluster_id": "CL02"
+    },
+    {
+     "product_id": "P03",
+     "review_id": "R225",
+     "date": "2026-12-20",
+     "rating": "4",
+     "title": "Solid everyday deshedder",
+     "body": "Leaves my Australian Shepherd's coat sleek and shiny after daily brushing. Easy to grip and the dog enjoys the gentle massage.",
+     "cluster_id": "CL10"
+    }
+   ],
+   "returns": [
+    {
+     "product_id": "P03",
+     "reason_id": "RR21",
+     "reason_text": "Brush head too small for large breed dogs",
+     "count": "9",
+     "refund_total_usd": "152.55",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR22",
+     "reason_text": "Too bulky and wide for brushing cats",
+     "count": "8",
+     "refund_total_usd": "135.60",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR23",
+     "reason_text": "Overall dimensions smaller than expected",
+     "count": "5",
+     "refund_total_usd": "84.75",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR24",
+     "reason_text": "Silicone bristles tore during first grooming",
+     "count": "6",
+     "refund_total_usd": "101.70",
+     "cluster_id": "CL02"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR25",
+     "reason_text": "Adjustable hand strap snapped off",
+     "count": "4",
+     "refund_total_usd": "67.80",
+     "cluster_id": "CL02"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR26",
+     "reason_text": "Strong chemical rubber odor out of box",
+     "count": "5",
+     "refund_total_usd": "84.75",
+     "cluster_id": "CL06"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR27",
+     "reason_text": "No instructions on how to clean out trapped fur",
+     "count": "5",
+     "refund_total_usd": "84.75",
+     "cluster_id": "CL04"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR28",
+     "reason_text": "Retail packaging box arrived badly crushed",
+     "count": "4",
+     "refund_total_usd": "67.80",
+     "cluster_id": "CL03"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR29",
+     "reason_text": "Material feels too cheap to justify price",
+     "count": "5",
+     "refund_total_usd": "84.75",
+     "cluster_id": "CL09"
+    },
+    {
+     "product_id": "P03",
+     "reason_id": "RR30",
+     "reason_text": "Received blue brush instead of green ordered",
+     "count": "4",
+     "refund_total_usd": "67.80",
+     "cluster_id": "CL08"
+    }
+   ],
+   "terms": [
+    {
+     "product_id": "P03",
+     "term_id": "T41",
+     "term": "pawkind shedease pro silicone brush",
+     "clicks": "120",
+     "spend_usd": "54.00",
+     "orders": "12",
+     "revenue_usd": "203.40",
+     "intent": "buy",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T42",
+     "term": "best silicone pet brush for shedding",
+     "clicks": "85",
+     "spend_usd": "40.80",
+     "orders": "8",
+     "revenue_usd": "135.60",
+     "intent": "buy",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T43",
+     "term": "pawkind shedease vs furminator price",
+     "clicks": "64",
+     "spend_usd": "26.88",
+     "orders": "4",
+     "revenue_usd": "67.80",
+     "intent": "compare",
+     "cluster_id": "CL09"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T44",
+     "term": "brush too small for large dog",
+     "clicks": "92",
+     "spend_usd": "41.40",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "problem",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T45",
+     "term": "grooming brush size for cat too big",
+     "clicks": "78",
+     "spend_usd": "31.20",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "problem",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T46",
+     "term": "palm brush too big for kitten",
+     "clicks": "65",
+     "spend_usd": "24.70",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "problem",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T47",
+     "term": "shedease pro dimensions small dog",
+     "clicks": "84",
+     "spend_usd": "36.96",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "problem",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T48",
+     "term": "silicone brush replacement strap",
+     "clicks": "35",
+     "spend_usd": "12.25",
+     "orders": "2",
+     "revenue_usd": "33.90",
+     "intent": "accessory",
+     "cluster_id": "CL07"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T49",
+     "term": "pet grooming brush travel storage pouch",
+     "clicks": "42",
+     "spend_usd": "13.44",
+     "orders": "1",
+     "revenue_usd": "16.95",
+     "intent": "accessory",
+     "cluster_id": "CL02"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T50",
+     "term": "shedease pro lint roller attachment",
+     "clicks": "50",
+     "spend_usd": "18.00",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "accessory",
+     "cluster_id": "CL07"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T51",
+     "term": "gentle silicone deshedding tool dog",
+     "clicks": "110",
+     "spend_usd": "55.00",
+     "orders": "11",
+     "revenue_usd": "186.45",
+     "intent": "buy",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T52",
+     "term": "shedease pro reviews pet hair remover",
+     "clicks": "70",
+     "spend_usd": "32.20",
+     "orders": "6",
+     "revenue_usd": "101.70",
+     "intent": "compare",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T53",
+     "term": "cheap silicone grooming brush under 20",
+     "clicks": "95",
+     "spend_usd": "32.30",
+     "orders": "7",
+     "revenue_usd": "118.65",
+     "intent": "buy",
+     "cluster_id": "CL09"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T54",
+     "term": "silicone pet brush chemical smell washing",
+     "clicks": "40",
+     "spend_usd": "14.00",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "problem",
+     "cluster_id": "CL06"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T55",
+     "term": "shedease pro regular vs large size comparison",
+     "clicks": "58",
+     "spend_usd": "26.10",
+     "orders": "3",
+     "revenue_usd": "50.85",
+     "intent": "compare",
+     "cluster_id": "CL01"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T56",
+     "term": "buy pawkind shedease pro online",
+     "clicks": "130",
+     "spend_usd": "67.60",
+     "orders": "15",
+     "revenue_usd": "254.25",
+     "intent": "buy",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T57",
+     "term": "silicone bristles bending shedding brush",
+     "clicks": "45",
+     "spend_usd": "17.10",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "problem",
+     "cluster_id": "CL02"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T58",
+     "term": "pawkind vs rubber curry comb value",
+     "clicks": "52",
+     "spend_usd": "21.32",
+     "orders": "3",
+     "revenue_usd": "50.85",
+     "intent": "compare",
+     "cluster_id": "CL09"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T59",
+     "term": "soft silicone brush for sensitive skin dogs",
+     "clicks": "88",
+     "spend_usd": "41.36",
+     "orders": "9",
+     "revenue_usd": "152.55",
+     "intent": "buy",
+     "cluster_id": "CL10"
+    },
+    {
+     "product_id": "P03",
+     "term_id": "T60",
+     "term": "dog brush too bulky for small hands",
+     "clicks": "62",
+     "spend_usd": "26.04",
+     "orders": "0",
+     "revenue_usd": "0.00",
+     "intent": "problem",
+     "cluster_id": "CL01"
+    }
+   ]
   }
  ]
 };
