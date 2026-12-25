@@ -1,0 +1,21 @@
+product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id
+P01,T01,"insulated steel water bottle 750ml",420,189.00,38,948.10,buy,CL10
+P01,T02,"leakproof stainless bottle for backpack",310,155.00,19,474.05,buy,CL02
+P01,T03,"metal water bottle keeps cold 24 hours",280,126.00,24,598.80,buy,CL10
+P01,T04,"why does my insulated bottle leak",64,38.40,0,0.00,problem,CL02
+P01,T05,"replacement silicone gasket for trail bottle",52,26.00,0,0.00,problem,CL02
+P01,T06,"cracked flip lid water bottle fix",48,28.80,0,0.00,problem,CL02
+P01,T07,"water bottle leaks in gym bag",41,24.60,0,0.00,problem,CL02
+P01,T08,"750ml bottle fits car cupholder",145,65.25,7,174.65,compare,CL07
+P01,T09,"narrow base insulated bottle for bike cage",88,39.60,2,49.90,compare,CL07
+P01,T10,"trailflask 750 vs wide mouth steel bottle",95,42.75,8,199.60,compare,CL10
+P01,T11,"matte black steel water bottle",260,117.00,22,548.90,buy,CL10
+P01,T12,"how to remove rubber smell steel bottle",36,18.00,0,0.00,problem,CL06
+P01,T13,"bottle brush for narrow neck flask",44,15.40,1,24.95,accessory,CL04
+P01,T14,"spare twist cap 750ml flask",39,17.55,1,24.95,accessory,CL02
+P01,T15,"giftable insulated steel bottle",130,58.50,11,274.45,buy,CL03
+P01,T16,"dishwasher safe stainless water bottle",115,51.75,6,149.70,compare,CL04
+P01,T17,"commuter coffee thermos no spill",205,92.25,14,349.30,buy,CL02
+P01,T18,"camping steel bottle loop handle",175,78.75,15,374.25,buy,CL10
+P01,T19,"best 25 dollar insulated bottle",160,64.00,13,324.35,compare,CL09
+P01,T20,"carabiner clip for water bottle loop",32,11.20,0,0.00,accessory,CL02

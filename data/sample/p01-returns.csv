@@ -1,0 +1,11 @@
+product_id,reason_id,reason_text,count,refund_total_usd,cluster_id
+P01,RR01,"Lid leaks when bottle is tilted",14,349.30,CL02
+P01,RR02,"Cap latch or hinge cracked",9,224.55,CL02
+P01,RR03,"Silicone seal ring fell out",6,149.70,CL02
+P01,RR04,"Too wide for car cupholder",7,174.65,CL07
+P01,RR05,"Does not fit bike bottle cage",4,99.80,CL07
+P01,RR06,"Lingering rubber or metallic odor",5,124.75,CL06
+P01,RR07,"Retail box crushed or scuffed",4,99.80,CL03
+P01,RR08,"Smaller or bulkier than expected",3,74.85,CL01
+P01,RR09,"Unclear dishwasher care rules",2,49.90,CL04
+P01,RR10,"Did not keep drink hot enough",2,49.90,CL05

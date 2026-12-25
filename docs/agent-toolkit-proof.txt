@@ -1,0 +1,21 @@
+AWS Agent Toolkit — Amplify skill installation proof
+Date: 2026-12-25
+Environment: Windows 11, Codex (Windows app), AWS CLI 2.44.8
+Note: local Windows username redacted as <user> for publication; command output otherwise unchanged.
+
+$ aws --version
+aws-cli/2.44.8 Python/3.14.10 Windows/11 script-exe/AMD64
+
+$ aws agent-toolkit add-skill --skill-name aws-amplify --region us-east-1
+  Installed aws-amplify (v3) to Codex — C:\Users\<user>/.agents/skills/.
+
+$ aws agent-toolkit list-installed-skills
+{
+    "skills": [
+        {
+            "agent": "Universal (Codex, Devin, Gemini CLI, OpenCode, Windsurf)",
+            "name": "aws-amplify",
+            "path": "C:\\Users\\<user>/.agents\\skills\\aws-amplify\\SKILL.md"
+        }
+    ]
+}

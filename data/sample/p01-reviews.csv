@@ -1,0 +1,26 @@
+product_id,review_id,date,rating,title,body,cluster_id
+P01,R001,2026-11-02,5,"Solid everyday flask","Keeps my water icy through an entire eight-hour shift and the matte finish feels sturdy.",CL10
+P01,R002,2026-11-04,2,"Leaks when tipped","The gasket shifted after one week, and now it drips inside my backpack whenever it tilts.",CL02
+P01,R003,2026-11-06,4,"Great insulation, tight lid","Cold retention is impressive, though the twist cap takes a firm grip to close properly.",CL10
+P01,R004,2026-11-08,1,"Cap cracked on first drop","Dropped it from waist height onto pavement and the plastic cap hinge snapped clean off.",CL02
+P01,R005,2026-11-10,5,"Best travel bottle","Fits neatly beside my laptop sleeve and does not sweat on my desk at all.",CL10
+P01,R006,2026-11-12,3,"Too wide for my car","Love the steel body, but the base is just a few millimeters too wide for my sedan cupholder.",CL07
+P01,R007,2026-11-14,2,"Dripping spout issue","No matter how tight I screw the lid, lukewarm coffee still seeps around the silicone ring.",CL02
+P01,R008,2026-11-16,4,"Good build overall","Solid weight in the hand and keeps iced tea cold from morning until evening.",CL10
+P01,R009,2026-11-18,3,"Slightly metallic aftertaste","Had a faint steel smell out of the box, which mostly faded after two baking-soda washes.",CL06
+P01,R010,2026-11-20,1,"Ruined my gym bag","The flip latch popped open unprompted in my duffel bag and soaked my spare clothes.",CL02
+P01,R011,2026-11-22,4,"Arrived with scuffed box","The shipping box was crushed on one corner, though the bottle itself only had a tiny mark.",CL03
+P01,R012,2026-11-24,5,"Zero condensation","Works exactly as described for hiking trails and morning commutes alike.",CL10
+P01,R013,2026-11-26,3,"Unclear dishwasher rules","The card inside never said if the powder coating is dishwasher safe, so I hand-wash everything.",CL04
+P01,R014,2026-11-28,2,"Seal loosened fast","Worked fine for ten days, then the inner O-ring started slipping out during rinsing.",CL02
+P01,R015,2026-11-30,5,"Sturdy steel walls","Feels built to last and the loop handle makes carrying two bags much easier.",CL10
+P01,R016,2026-12-02,3,"Doesn't fit bike cage","Nice bottle for a desk, but it refuses to slide into a standard aluminum bicycle bottle cage.",CL07
+P01,R017,2026-12-04,2,"Latch broke in transit","The plastic carry loop arrived partially cracked and snapped the very first time I lifted it.",CL02
+P01,R018,2026-12-06,4,"Good value for size","The 750ml volume is the sweet spot between portability and not refilling every hour.",CL10
+P01,R019,2026-12-08,3,"Box smelled odd","Noticeable rubbery odor from the lid gasket on day one, took several hot rinses to clear.",CL06
+P01,R020,2026-12-10,5,"Keeps coffee piping hot","Made pour-over at 7 AM and it was still genuinely warm past lunchtime.",CL10
+P01,R021,2026-12-12,2,"Leaks from vent hole","A tiny trickle comes out of the pressure vent if you lay the bottle flat on a car seat.",CL02
+P01,R022,2026-12-14,4,"Nice finish, fast delivery","Matte slate looks clean and resists fingerprints better than glossy stainless steel.",CL10
+P01,R023,2026-12-16,3,"Expected a brush included","Thought cleaning instructions would cover narrow necks; hard to reach the bottom without a brush.",CL04
+P01,R024,2026-12-18,3,"Outer sleeve dented","Mail carrier bent the retail box edge; the bottle works fine, just not gift-ready.",CL03
+P01,R025,2026-12-20,5,"Reliable daily driver","Third week using it daily at work and it still looks brand new.",CL10

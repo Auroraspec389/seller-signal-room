@@ -1,0 +1,53 @@
+# Seller Signal Room
+
+**Reviews, Returns, Ads — One Prioritized Board**
+
+Built for the AWS Amplify Your Ideas Competition (#workplace-efficiency).
+
+Solo marketplace sellers and small ops teams jump between three consoles every week:
+customer reviews, return reasons, and advertising search terms. Each one alone is
+noise. Seller Signal Room joins all three, clusters the underlying issues, scores
+their impact with a transparent deterministic formula, and turns the result into a
+prioritized 7-day operations sprint: **Fix now / This week / Monitor**.
+
+## How it works
+
+1. Click **Try the sample store** — fictional data loads instantly, no account needed.
+2. See issue clusters with evidence from all three signal types, impact scores with
+   the exact formula and inputs shown, and a ranked priority queue.
+3. Or paste/upload your own CSVs (reviews, return reasons, ad search terms).
+   Parsing and analysis happen in your browser; your data never leaves your machine.
+4. Export the 7-day sprint as Markdown or CSV.
+
+## Impact score (deterministic, inspectable)
+
+```
+Impact Score = (Signal Frequency × Severity Weight) + (Revenue Exposure USD / 25)
+Signal Frequency  = review count + return count + zero-order problem-term clicks / 20
+Severity Weight   = 1–5 from the published cluster taxonomy
+Revenue Exposure  = cluster refund total + wasted ad spend (zero-order spend)
+```
+
+Bands: Fix now ≥ 100 · This week 40–99 · Monitor < 40.
+Positive-delight signals feed a separate "Amplify" lane instead of the fix queue.
+
+## Data & privacy
+
+All sample data is fictional (e.g. "NorthLoop TrailFlask 750"). No real brands,
+marketplaces, or company data are used anywhere in this project. User CSVs are
+processed locally in the browser by default.
+
+## Cost
+
+Designed to run at **$0/month** on the AWS Amplify Basic (free) plan: static
+hosting, local-first analysis, no paid AI API in the core loop.
+
+## AWS Agent Toolkit
+
+Built with the `aws-amplify` skill from the AWS Agent Toolkit.
+Installation proof: [docs/agent-toolkit-proof.txt](docs/agent-toolkit-proof.txt)
+
+## Status
+
+Work in progress for the competition (submission target 2027-01-13).
+Project brief: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
