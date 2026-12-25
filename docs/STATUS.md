@@ -23,10 +23,12 @@ merges into the repo, and issues the next round of prompts. Inbox folders:
 - [x] Yang: Builder Center profile created 2026-12-25, alias auroraspec389, country China; joined Amplify Your Ideas (5,515 participants that night)
 - [x] Grok: competitor scan (Task 1) — received & verified 2026-12-25, docs/inbox/grok/competitor-scan-2026-12-25.md
 - [x] Gemini: taxonomy + P01 dataset + scoring v1 — received, script-validated & saved 2026-12-25 (data/sample/)
-- [ ] Gemini: P02 + P03 datasets (prompts issued by Muse)
+- [x] Gemini: P02 + P03 datasets via API, validated & merged 2026-12-26
 - [x] WorkBuddy: skill proof (Task 3) — aws-amplify v3 installed to Codex on Yang's Windows 2026-12-25, proof saved to docs/agent-toolkit-proof.txt (username redacted)
 - [x] Muse: public GitHub repo created & initial push 2026-12-25 — https://github.com/Auroraspec389/seller-signal-room
-- [ ] Muse: build MVP (sample store, clustering, scoring, sprint board, CSV import, export)
+- [x] Muse: MVP built & pushed 2026-12-26 (sample store x3 products, board, sprint, CSV import, export)
+- [ ] Yang+Muse: connect repo to Amplify in AWS console, verify public URL
+- [ ] WorkBuddy: MVP browser QA (queued wb-20261226-mvp-qa)
 
 ## Decisions log
 - 2026-12-25: Enter AWS Amplify Your Ideas, #workplace-efficiency, Seller Signal Room.
