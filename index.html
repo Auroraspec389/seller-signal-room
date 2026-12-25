@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Seller Signal Room — Reviews, Returns, Ads. One Prioritized Board.</title>
+<meta name="description" content="Join marketplace reviews, return reasons, and ad search terms into a prioritized 7-day operations sprint. Deterministic scoring, local-first, $0 to run.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><span class="brand-mark">◉</span> Seller Signal Room</div>
+  <nav>
+    <a href="#board">Board</a><a href="#sprint">7-Day Sprint</a><a href="#import">Your Data</a><a href="#method">Method</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="eyebrow">For solo sellers &amp; small ops teams</p>
+  <h1>Reviews, Returns, Ads —<br>One Prioritized Board.</h1>
+  <p class="lede">Three consoles, three kinds of noise. Seller Signal Room joins them,
+  clusters the real issues, scores impact with a formula you can inspect, and hands you
+  this week's work in priority order.</p>
+  <div class="hero-actions">
+    <button id="trySample" class="btn primary">Try the sample store</button>
+    <a class="btn ghost" href="#import">Use your own CSVs</a>
+  </div>
+  <p class="fineprint">Sample data is fictional. Your CSVs are analyzed in your browser and never uploaded.</p>
+</section>
+
+<main id="app" hidden>
+  <section class="toolbar" aria-label="Product switcher">
+    <div id="productTabs" class="tabs" role="tablist"></div>
+    <div class="toolbar-actions">
+      <button id="exportMd" class="btn small">Export sprint (.md)</button>
+      <button id="exportCsv" class="btn small">Export board (.csv)</button>
+    </div>
+  </section>
+
+  <section id="summary" class="summary" aria-label="Summary"></section>
+
+  <section id="board">
+    <h2>Priority board</h2>
+    <p class="section-note">Every score shows its inputs. No black box: frequency × severity + revenue exposure ÷ 25.</p>
+    <div id="lanes" class="lanes"></div>
+  </section>
+
+  <section id="amplify"></section>
+
+  <section id="sprint">
+    <h2>Your 7-day sprint</h2>
+    <p class="section-note">Generated from the top clusters' playbook actions, sequenced Fix now → This week.</p>
+    <ol id="sprintList" class="sprint"></ol>
+  </section>
+</main>
+
+<section id="import" class="import">
+  <h2>Bring your own signals</h2>
+  <p class="section-note">Paste or upload three CSVs. Reviews without a <code>cluster_id</code> column are
+  clustered by the published keyword taxonomy. Everything runs locally.</p>
+  <div class="import-grid">
+    <label>Reviews CSV
+      <textarea id="inReviews" rows="6" spellcheck="false" placeholder="product_id,review_id,date,rating,title,body,cluster_id"></textarea>
+      <input type="file" id="fileReviews" accept=".csv,text/csv">
+    </label>
+    <label>Return reasons CSV
+      <textarea id="inReturns" rows="6" spellcheck="false" placeholder="product_id,reason_id,reason_text,count,refund_total_usd,cluster_id"></textarea>
+      <input type="file" id="fileReturns" accept=".csv,text/csv">
+    </label>
+    <label>Ad search terms CSV
+      <textarea id="inTerms" rows="6" spellcheck="false" placeholder="product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id"></textarea>
+      <input type="file" id="fileTerms" accept=".csv,text/csv">
+    </label>
+  </div>
+  <button id="runImport" class="btn primary">Analyze my signals</button>
+  <p id="importMsg" class="fineprint" role="status"></p>
+</section>
+
+<section id="method" class="method">
+  <h2>Method, in the open</h2>
+  <div class="formula">
+    <code>Impact Score = (Signal Frequency × Severity Weight) + (Revenue Exposure USD / 25)</code>
+    <ul>
+      <li><strong>Signal Frequency</strong> = review count + return count + zero-order problem-term clicks ÷ 20</li>
+      <li><strong>Severity Weight</strong> = 1–5 from the published cluster taxonomy</li>
+      <li><strong>Revenue Exposure</strong> = cluster refund total + wasted ad spend (zero-order spend)</li>
+      <li><strong>Bands</strong>: Fix now ≥ 100 · This week 40–99 · Monitor &lt; 40</li>
+      <li>Positive-delight signals feed an <strong>Amplify</strong> lane, not the fix queue.</li>
+    </ul>
+  </div>
+  <p>Deterministic and inspectable by design: same data, same board, every time.
+  No paid AI API in the core loop, so the demo a judge sees is the product a seller gets.</p>
+</section>
+
+<footer>
+  <p>Seller Signal Room · Built for the AWS Amplify Your Ideas Competition (#workplace-efficiency) ·
+  Runs at $0/month on Amplify Basic · Sample data fictional</p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
