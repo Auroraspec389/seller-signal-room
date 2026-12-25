@@ -25,7 +25,8 @@ merges into the repo, and issues the next round of prompts. Inbox folders:
 - [x] Gemini: taxonomy + P01 dataset + scoring v1 — received, script-validated & saved 2026-12-25 (data/sample/)
 - [ ] Gemini: P02 + P03 datasets (prompts issued by Muse)
 - [x] WorkBuddy: skill proof (Task 3) — aws-amplify v3 installed to Codex on Yang's Windows 2026-12-25, proof saved to docs/agent-toolkit-proof.txt (username redacted)
-- [ ] Muse: create GitHub repo (needs Yang to confirm public repo + GitHub auth) and start MVP
+- [x] Muse: public GitHub repo created & initial push 2026-12-25 — https://github.com/Auroraspec389/seller-signal-room
+- [ ] Muse: build MVP (sample store, clustering, scoring, sprint board, CSV import, export)
 
 ## Decisions log
 - 2026-12-25: Enter AWS Amplify Your Ideas, #workplace-efficiency, Seller Signal Room.
