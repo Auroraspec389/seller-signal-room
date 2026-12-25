@@ -1,0 +1,17 @@
+Generate a simulated dataset CSV. All data is fictional; no real brands, people, or companies.
+
+Product: fictional silicone pet grooming brush, brand "PawKind", model "ShedEase Pro", price $16.95, product_id P03.
+
+Use this existing cluster taxonomy (do not redefine it):
+CL01 Sizing Confusion, CL02 Durability & Hardware, CL03 Packaging Damage, CL04 Instructions Unclear, CL05 Battery & Performance, CL06 Odor & Material, CL07 Compatibility, CL08 Delivery Expectation, CL09 Price & Value, CL10 Positive Delight.
+
+Output ONLY a CSV code block, no preamble or explanation.
+Header exactly: product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id
+Exactly 20 data rows.
+- product_id always P03; term_id T41 to T60 in order.
+- intent one of: buy, compare, problem, accessory. Include all four intents.
+- revenue_usd must equal orders × 16.95 exactly, formatted with 2 decimals. Zero orders means revenue 0.00.
+- clicks and spend_usd plausible for pet-supply ads (CPC roughly $0.30-$0.60); spend formatted with 2 decimals.
+- Include at least 4 zero-order problem-intent terms mapped to CL01 (e.g. brush too small for large dog, grooming brush size for cat, palm brush too big for kitten) with meaningful wasted spend.
+- Buy/compare terms mostly map to CL10 or CL01/CL09; accessory terms (storage pouch, replacement strap, lint roller) map to a plausible cluster.
+- term lowercase search-query style. Valid CSV: quote any field containing a comma.

@@ -1,0 +1,16 @@
+Generate a simulated dataset CSV. All data is fictional; no real brands, people, or companies.
+
+Product: fictional silicone pet grooming brush, brand "PawKind", model "ShedEase Pro", price $16.95, product_id P03.
+
+Use this existing cluster taxonomy (do not redefine it):
+CL01 Sizing Confusion, CL02 Durability & Hardware, CL03 Packaging Damage, CL04 Instructions Unclear, CL05 Battery & Performance, CL06 Odor & Material, CL07 Compatibility, CL08 Delivery Expectation, CL09 Price & Value, CL10 Positive Delight.
+
+Output ONLY a CSV code block, no preamble or explanation.
+Header exactly: product_id,reason_id,reason_text,count,refund_total_usd,cluster_id
+Exactly 10 data rows.
+- product_id always P03; reason_id RR21 to RR30 in order.
+- refund_total_usd must equal count × 16.95 exactly, formatted with 2 decimals.
+- Total of all counts should be roughly 50-62.
+- CL01 (Sizing Confusion: too small for large dog, too big for cat/small pet, smaller than expected) must be the largest cluster by total count, across 2-3 rows.
+- Other rows plausible: CL02 (silicone teeth tore, hand strap snapped), CL06 (strong rubber odor), CL04 (hair hard to remove / unclear cleaning), CL03 (box crushed), CL09 (not worth price), CL08 (wrong color sent).
+- reason_text short and specific. Valid CSV: quote any field containing a comma.

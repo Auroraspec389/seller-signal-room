@@ -1,0 +1,18 @@
+Generate a simulated dataset CSV. All data is fictional; no real brands, people, or companies.
+
+Product: fictional silicone pet grooming brush, brand "PawKind", model "ShedEase Pro", price $16.95, product_id P03.
+
+Use this existing cluster taxonomy (do not redefine it):
+CL01 Sizing Confusion, CL02 Durability & Hardware, CL03 Packaging Damage, CL04 Instructions Unclear, CL05 Battery & Performance, CL06 Odor & Material, CL07 Compatibility, CL08 Delivery Expectation, CL09 Price & Value, CL10 Positive Delight.
+
+Output ONLY a CSV code block, no preamble or explanation.
+Header exactly: product_id,review_id,date,rating,title,body,cluster_id
+Exactly 25 data rows.
+- product_id always P03; review_id R201 to R225 in order.
+- Dates spread across 2026-11-01 to 2026-12-20, ascending.
+- rating: integer 1-5, realistic spread (mix of 5s, 4s, 3s, 2s, a few 1s).
+- Top problem cluster CL01 (Sizing Confusion: brush too small for large dogs / too big for cats and small pets, palm size mismatch) in at least 6 reviews, ratings 1-3.
+- At least 4 different clusters total; include several CL10 positive reviews (ratings 4-5).
+- Other plausible clusters: CL02 (bristles/teeth bend or tear, strap snaps), CL06 (rubber smell, rough edges), CL04 (unclear cleaning/how to remove hair), CL03 (crushed box), CL09 (price).
+- title short; body 1-2 realistic sentences mentioning pet type/size where relevant.
+- Valid CSV: quote any field containing a comma; no unescaped quotes inside fields.

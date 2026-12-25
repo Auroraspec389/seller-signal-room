@@ -1,0 +1,21 @@
+product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id
+P03,T41,pawkind shedease pro silicone brush,120,54.00,12,203.40,buy,CL10
+P03,T42,best silicone pet brush for shedding,85,40.80,8,135.60,buy,CL10
+P03,T43,pawkind shedease vs furminator price,64,26.88,4,67.80,compare,CL09
+P03,T44,brush too small for large dog,92,41.40,0,0.00,problem,CL01
+P03,T45,grooming brush size for cat too big,78,31.20,0,0.00,problem,CL01
+P03,T46,palm brush too big for kitten,65,24.70,0,0.00,problem,CL01
+P03,T47,shedease pro dimensions small dog,84,36.96,0,0.00,problem,CL01
+P03,T48,silicone brush replacement strap,35,12.25,2,33.90,accessory,CL07
+P03,T49,pet grooming brush travel storage pouch,42,13.44,1,16.95,accessory,CL02
+P03,T50,shedease pro lint roller attachment,50,18.00,0,0.00,accessory,CL07
+P03,T51,gentle silicone deshedding tool dog,110,55.00,11,186.45,buy,CL10
+P03,T52,shedease pro reviews pet hair remover,70,32.20,6,101.70,compare,CL10
+P03,T53,cheap silicone grooming brush under 20,95,32.30,7,118.65,buy,CL09
+P03,T54,silicone pet brush chemical smell washing,40,14.00,0,0.00,problem,CL06
+P03,T55,shedease pro regular vs large size comparison,58,26.10,3,50.85,compare,CL01
+P03,T56,buy pawkind shedease pro online,130,67.60,15,254.25,buy,CL10
+P03,T57,silicone bristles bending shedding brush,45,17.10,0,0.00,problem,CL02
+P03,T58,pawkind vs rubber curry comb value,52,21.32,3,50.85,compare,CL09
+P03,T59,soft silicone brush for sensitive skin dogs,88,41.36,9,152.55,buy,CL10
+P03,T60,dog brush too bulky for small hands,62,26.04,0,0.00,problem,CL01
