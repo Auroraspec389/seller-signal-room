@@ -29,9 +29,9 @@ function analyze(product) {
     c.terms.push(t);
     c.adSpend += Number(t.spend_usd) || 0;
     c.adOrders += Number(t.orders) || 0;
-    if ((Number(t.orders) || 0) === 0) {
+    if ((Number(t.orders) || 0) === 0 && t.intent === "problem" && (Number(t.clicks) || 0) >= 10) {
       c.wastedSpend += Number(t.spend_usd) || 0;
-      if (t.intent === "problem") c.problemClicks += Number(t.clicks) || 0;
+      c.problemClicks += Number(t.clicks) || 0;
     }
   }
   const board = Object.values(clusters).map((c) => {
@@ -73,13 +73,13 @@ function card(c) {
       <span class="chip"><b>${c.reviews.length}</b> reviews</span>
       <span class="chip"><b>${c.returnCount}</b> returns · ${money(c.refunds)}</span>
       <span class="chip"><b>${c.problemClicks}</b> problem clicks</span>
-      <span class="chip">wasted spend <b>${money(c.wastedSpend)}</b></span>
+      <span class="chip">zero-order problem spend <b>${money(c.wastedSpend)}</b></span>
     </div>
     ${worst ? `<p class="quote">“${esc(worst.title)}” — ${esc(worst.body)}</p>` : ""}
     <details><summary>Why this score?</summary>
       <p>Frequency ${c.freq.toFixed(2)} (${c.reviews.length} reviews + ${c.returnCount} returns + ${c.problemClicks}÷20 problem clicks)
       × severity ${c.severity} = ${(c.freq * c.severity).toFixed(1)}<br>
-      Revenue exposure ${money(c.exposure)} (${money(c.refunds)} refunds + ${money(c.wastedSpend)} wasted spend) ÷ 25 = ${(c.exposure / 25).toFixed(1)}<br>
+      Revenue exposure ${money(c.exposure)} (${money(c.refunds)} refunds + ${money(c.wastedSpend)} zero-order problem-term spend) ÷ 25 = ${(c.exposure / 25).toFixed(1)}<br>
       <strong>Total ${c.score.toFixed(1)}</strong></p>
       <p>${esc(c.description)}</p>
       <ul>${c.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
@@ -97,7 +97,7 @@ function render(product) {
   const top = board.find((c) => c.band === "fix") || board[0];
   $("#summary").innerHTML = `
     <div class="stat"><div class="num">${esc(product.name)}</div><div class="lbl">${esc(product.kind || "Your product")} · ${product.reviews.length} reviews · ${product.terms.length} search terms</div></div>
-    <div class="stat"><div class="num">${money(totalRefunds + totalWasted)}</div><div class="lbl">revenue exposure (${money(totalRefunds)} refunds + ${money(totalWasted)} wasted spend)</div></div>
+    <div class="stat"><div class="num">${money(totalRefunds + totalWasted)}</div><div class="lbl">revenue exposure (${money(totalRefunds)} refunds + ${money(totalWasted)} zero-order problem-term spend)</div></div>
     <div class="stat"><div class="num">${top ? esc(top.label) : "—"}</div><div class="lbl">top priority · impact ${top ? top.score.toFixed(1) : "0"}</div></div>`;
 
   const lanes = [["fix", "Fix now", "≥ 100"], ["week", "This week", "40–99"], ["monitor", "Monitor", "< 40"]];
@@ -152,13 +152,17 @@ function parseCsv(text) {
 }
 
 function clusterByKeywords(text, fallback = "CL10") {
+  return clusterMatch(text, fallback).id;
+}
+
+function clusterMatch(text, fallback = "CL10") {
   const hay = text.toLowerCase();
   let best = fallback, bestHits = 0;
   for (const t of window.SAMPLE_DATA.taxonomy) {
     const hits = t.keywords.split(";").filter((k) => hay.includes(k.trim().toLowerCase())).length;
     if (hits > bestHits) { bestHits = hits; best = t.cluster_id; }
   }
-  return best;
+  return { id: best, hits: bestHits };
 }
 
 function download(name, content, type) {
@@ -191,7 +195,7 @@ const ALIASES = {
   intent: ["intent","意图"],
   note: ["note","buyer note","buyer comment","买家退货备注","买家备注","备注"],
 };
-const normKey = (k) => String(k).toLowerCase().replace(/[\s_\-()（）]/g, "");
+const normKey = (k) => String(k).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 function pick(row, field) {
   const wanted = ALIASES[field].map(normKey);
   for (const [k, v] of Object.entries(row)) if (wanted.includes(normKey(k)) && String(v).trim() !== "") return v;
@@ -329,8 +333,15 @@ $("#runImport").addEventListener("click", () => {
     r.cluster_id = RETURN_CODES[code] || clusterByKeywords(r.reason_text || "", "CL08");
   }
   for (const t of terms) {
-    if (!TAX[t.cluster_id]) t.cluster_id = clusterByKeywords(t.term || "", t.orders > 0 ? "CL10" : "CL07");
-    if (!t.intent) t.intent = t.cluster_id === "CL10" ? "buy" : "problem";
+    if (!TAX[t.cluster_id]) {
+      const m = clusterMatch(t.term || "", t.orders > 0 ? "CL10" : "CL07");
+      t.cluster_id = m.id;
+      // Only keyword-matched problem terms count as problem spend.
+      // Unmatched zero-order terms are exploration, not waste.
+      if (!t.intent) t.intent = m.hits > 0 && m.id !== "CL10" ? "problem" : "buy";
+    } else if (!t.intent) {
+      t.intent = t.cluster_id === "CL10" ? "buy" : "problem";
+    }
   }
   $("#importMsg").textContent = `Analyzed locally: ${reviews.length} reviews, ${returns.length} return rows, ${terms.length} search terms. Nothing was uploaded.`;
   renderTabs("");
