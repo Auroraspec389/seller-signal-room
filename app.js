@@ -7,7 +7,7 @@ const money = (n) => "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const TAX = Object.fromEntries(window.SAMPLE_window.SAMPLE_DATA.taxonomy.map((t) => [t.cluster_id, t]));
+const TAX = Object.fromEntries(window.SAMPLE_DATA.taxonomy.map((t) => [t.cluster_id, t]));
 let current = null;
 let fulfillmentMode = "fba"; // {name, kind, reviews, returns, terms, board}
 
@@ -340,7 +340,7 @@ function clusterMatch(text, fallback = "CL10") {
       : hay.includes(k);
   };
   let best = fallback, bestHits = 0;
-  for (const t of window.SAMPLE_window.SAMPLE_DATA.taxonomy) {
+  for (const t of window.SAMPLE_DATA.taxonomy) {
     const words = `${t.keywords};${EXTRA_KEYWORDS[t.cluster_id] || ""}`.split(";");
     const hits = words.filter(hit).length;
     if (hits > bestHits) { bestHits = hits; best = t.cluster_id; }
