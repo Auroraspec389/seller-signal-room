@@ -135,22 +135,44 @@ function render(product) {
 
   const amp = board.find((c) => c.band === "amplify");
   if (amp && amp.reviews.length) {
-    const stop = new Set("the and for with this that are was were has have had not but you your our they them then than its it is in on of to a an i we my me so very really just".split(" "));
+    // Experience vocabulary only: product nouns (bulb, light...) and generic
+    // praise (great, good) tell a seller nothing. What matters is the effect
+    // buyers describe: warmth, brightness, ambience, ease, savings...
+    const EXPERIENCE = [
+      "warm", "cozy", "cosy", "bright", "brightness", "glow", "glowing", "soft light",
+      "natural light", "daylight", "warm white", "cool white", "color", "colour",
+      "ambiance", "ambience", "atmosphere", "relaxing", "comfortable", "inviting",
+      "dimmable", "dimmer", "flicker-free", "no flicker", "quiet", "no buzzing",
+      "easy to install", "easy install", "screwed right in", "fits perfectly", "perfect fit",
+      "long lasting", "lasts", "durable", "sturdy", "well made", "quality",
+      "energy saving", "saves energy", "efficient", "low heat", "cool to the touch",
+      "value", "worth it", "affordable", "bargain", "replaced", "upgrade",
+      "reading", "bedroom", "kitchen", "living room", "bathroom", "porch", "lamp",
+      "instant on", "turns on instantly", "even light", "no glare", "gentle",
+      "beautiful", "lovely", "pleasant", "crisp", "clear", "vivid", "rich",
+      "leakproof", "no leaks", "keeps cold", "keeps hot", "ice cold", "insulated",
+      "lightweight", "portable", "easy to clean", "comfortable grip", "fits in",
+      "gentle on skin", "no pulling", "easy to use", "works well", "effective",
+    ];
     const freq = {};
     for (const r of amp.reviews) {
-      for (const w of `${r.title || ""} ${r.body || ""}`.toLowerCase().match(/[a-z][a-z'-]{2,}/g) || []) {
-        if (!stop.has(w)) freq[w] = (freq[w] || 0) + 1;
-      }
+      const text = `${r.title || ""} ${r.body || ""}`.toLowerCase();
+      for (const w of EXPERIENCE) if (text.includes(w)) freq[w] = (freq[w] || 0) + 1;
     }
     const phrases = Object.entries(freq).filter(([, n]) => n >= 2)
-      .sort((a, b) => b[1] - a[1]).slice(0, 6);
-    const quotes = [...amp.reviews].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 2);
+      .sort((a, b) => b[1] - a[1]).slice(0, 8);
+    const negative = /\b(not|no|never|broke|broken|didn't|doesn't|don't|but|however|stopped|failed|dead)\b/i;
+    const quotes = [...amp.reviews]
+      .filter((r) => !negative.test(`${r.title || ""} ${r.body || ""}`))
+      .sort((a, b) => (b.rating || 0) - (a.rating || 0) ||
+        (`${b.title} ${b.body}`.length - `${a.title} ${a.body}`.length))
+      .slice(0, 2);
     $("#amplify").innerHTML = `<div class="amplify">
       <h3 style="margin-top:0">✦ Amplify what buyers already love</h3>
       <p>Not every signal is a problem. <strong>${amp.reviews.length} positive reviews</strong> in this
       dataset praise the same things — that is free, credible ad copy your buyers wrote for you.
       It stays out of the fix queue on purpose: protect what works while you repair what doesn't.</p>
-      ${phrases.length ? `<p class="fineprint">Words buyers repeat most:</p>
+      ${phrases.length ? `<p class="fineprint">Experience words buyers repeat (product nouns and generic praise filtered out):</p>
       <div class="phrases">${phrases.map(([w, n]) => `<span class="phrase">${esc(w)} ×${n}</span>`).join("")}</div>` : ""}
       ${quotes.map((r) => `<p class="quote">“${esc(r.title)}” — ${esc(r.body)}</p>`).join("")}
       <p><strong>Put it to work this week:</strong></p>
