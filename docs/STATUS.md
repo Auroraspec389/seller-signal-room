@@ -1,6 +1,6 @@
 # Seller Signal Room — Team Status Board
 
-Updated: 2026-12-25 23:13 Asia/Shanghai
+Updated: 2026-12-26 09:31 Asia/Shanghai
 Lead: Muse. Relay: Yang. Contributors: Grok (free), Gemini (free), WorkBuddy (free).
 
 ## How collaboration works
@@ -27,8 +27,9 @@ merges into the repo, and issues the next round of prompts. Inbox folders:
 - [x] WorkBuddy: skill proof (Task 3) — aws-amplify v3 installed to Codex on Yang's Windows 2026-12-25, proof saved to docs/agent-toolkit-proof.txt (username redacted)
 - [x] Muse: public GitHub repo created & initial push 2026-12-25 — https://github.com/Auroraspec389/seller-signal-room
 - [x] Muse: MVP built & pushed 2026-12-26 (sample store x3 products, board, sprint, CSV import, export)
-- [ ] Yang+Muse: connect repo to Amplify in AWS console, verify public URL
-- [ ] WorkBuddy: MVP browser QA (queued wb-20261226-mvp-qa)
+- [x] WorkBuddy: MVP browser QA passed 2026-12-26 (wb-20261226-mvp-qa; board, lanes, sprint, product switch, no console/layout errors)
+- [x] Yang+Muse: repo connected to Amplify in AWS console 2026-12-26 (GitHub access limited to this repo, branch main, framework Other, no database/auth)
+- [ ] Amplify production deploy verified live at https://seller-signal-room.amplify.app (first deploy failed: default build spec ran `npm install` on a static site with no package.json; fixed by adding amplify.yml with no build step, awaiting redeploy)
 
 ## Decisions log
 - 2026-12-25: Enter AWS Amplify Your Ideas, #workplace-efficiency, Seller Signal Room.
