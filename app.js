@@ -7,7 +7,7 @@ const money = (n) => "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-const TAX = Object.fromEntries(window.SAMPLE_DATA.taxonomy.map((t) => [t.cluster_id, t]));
+const TAX = Object.fromEntries(window.SAMPLE_window.SAMPLE_DATA.taxonomy.map((t) => [t.cluster_id, t]));
 let current = null;
 let fulfillmentMode = "fba"; // {name, kind, reviews, returns, terms, board}
 
@@ -124,7 +124,7 @@ function adPlan(product) {
   const stop = new Set("the and for with your our this that from pack set of a an in on to".split(" "));
   const prodTokens = new Set(`${product.name || ""} ${product.kind || ""} ${product.returns.map((r) => r.product_name || "").join(" ")}`
     .toLowerCase().match(/[a-z][a-z0-9]{2,}/g)?.filter((w) => !stop.has(w)) || []);
-  const taxWords = new Set(DATA.taxonomy.flatMap((c) => String(c.keywords || "").split(";")
+  const taxWords = new Set(window.SAMPLE_DATA.taxonomy.flatMap((c) => String(c.keywords || "").split(";")
     .flatMap((k) => k.trim().toLowerCase().split(/\s+/))).filter((w) => w.length >= 4));
   for (const x of terms) {
     const words = x.term.toLowerCase().match(/[a-z][a-z0-9]{2,}/g) || [];
@@ -340,7 +340,7 @@ function clusterMatch(text, fallback = "CL10") {
       : hay.includes(k);
   };
   let best = fallback, bestHits = 0;
-  for (const t of window.SAMPLE_DATA.taxonomy) {
+  for (const t of window.SAMPLE_window.SAMPLE_DATA.taxonomy) {
     const words = `${t.keywords};${EXTRA_KEYWORDS[t.cluster_id] || ""}`.split(";");
     const hits = words.filter(hit).length;
     if (hits > bestHits) { bestHits = hits; best = t.cluster_id; }
