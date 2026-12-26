@@ -4,6 +4,9 @@
 
 Built for the AWS Amplify Your Ideas Competition (#workplace-efficiency).
 
+**Live demo:** https://seller-signal-room.amplify.app — no sign-up, click
+**Try the sample store**.
+
 Solo marketplace sellers and small ops teams jump between three consoles every week:
 customer reviews, return reasons, and advertising search terms. Each one alone is
 noise. Seller Signal Room joins all three, clusters the underlying issues, scores
