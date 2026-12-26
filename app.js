@@ -134,9 +134,36 @@ function render(product) {
   }).join("");
 
   const amp = board.find((c) => c.band === "amplify");
-  $("#amplify").innerHTML = amp ? `<div class="amplify"><h3 style="margin-top:0">✦ Amplify what buyers love</h3>
-    <p>${amp.reviews.length} positive-delight reviews. Turn them into proof:</p>
-    <ul>${amp.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : "";
+  if (amp && amp.reviews.length) {
+    const stop = new Set("the and for with this that are was were has have had not but you your our they them then than its it is in on of to a an i we my me so very really just".split(" "));
+    const freq = {};
+    for (const r of amp.reviews) {
+      for (const w of `${r.title || ""} ${r.body || ""}`.toLowerCase().match(/[a-z][a-z'-]{2,}/g) || []) {
+        if (!stop.has(w)) freq[w] = (freq[w] || 0) + 1;
+      }
+    }
+    const phrases = Object.entries(freq).filter(([, n]) => n >= 2)
+      .sort((a, b) => b[1] - a[1]).slice(0, 6);
+    const quotes = [...amp.reviews].sort((a, b) => (b.rating || 0) - (a.rating || 0)).slice(0, 2);
+    $("#amplify").innerHTML = `<div class="amplify">
+      <h3 style="margin-top:0">✦ Amplify what buyers already love</h3>
+      <p>Not every signal is a problem. <strong>${amp.reviews.length} positive reviews</strong> in this
+      dataset praise the same things — that is free, credible ad copy your buyers wrote for you.
+      It stays out of the fix queue on purpose: protect what works while you repair what doesn't.</p>
+      ${phrases.length ? `<p class="fineprint">Words buyers repeat most:</p>
+      <div class="phrases">${phrases.map(([w, n]) => `<span class="phrase">${esc(w)} ×${n}</span>`).join("")}</div>` : ""}
+      ${quotes.map((r) => `<p class="quote">“${esc(r.title)}” — ${esc(r.body)}</p>`).join("")}
+      <p><strong>Put it to work this week:</strong></p>
+      <ul>${amp.actions.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>
+    </div>`;
+  } else {
+    $("#amplify").innerHTML = `<div class="amplify">
+      <h3 style="margin-top:0">✦ Amplify what buyers already love</h3>
+      <p>No positive-delight reviews in this dataset yet. When buyers start praising the same
+      thing repeatedly, it will show up here as ready-to-use proof for your listing and ads —
+      kept separate from the fix queue so strengths are never mistaken for problems.</p>
+    </div>`;
+  }
 
   $("#sprintList").innerHTML = sprintPlan(board).map((p) =>
     `<li><span class="day"></span><div>${esc(p.action)}<small>${esc(p.cluster.label)} · impact ${p.cluster.score.toFixed(1)} · ${p.cluster.reviews.length} reviews · ${p.cluster.returnCount} returns (${money(p.cluster.refunds)}) · ${p.cluster.problemClicks} problem clicks</small></div></li>`).join("");

@@ -54,6 +54,9 @@ h2{font-size:1.7rem;margin:36px 0 6px}
 .quote{font-style:italic;color:var(--muted);border-left:3px solid var(--accent);padding-left:10px;margin:10px 0}
 .empty{color:var(--muted);font-size:.95rem}
 .amplify{background:linear-gradient(135deg,#14332b,#131a30);border:1px solid #1f5c4a;border-radius:var(--radius);padding:20px;margin-top:28px}
+.amplify .phrases{display:flex;gap:8px;flex-wrap:wrap;margin:12px 0}
+.amplify .phrase{background:#0e2a22;border:1px solid #1f5c4a;border-radius:999px;padding:3px 12px;font-size:.85rem;color:var(--accent2)}
+.amplify .quote{border-left-color:var(--accent2)}
 .sprint{padding-left:0;list-style:none;counter-reset:day}
 .sprint li{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:10px;display:flex;gap:14px}
 .sprint .day{counter-increment:day;font-weight:800;color:var(--accent);white-space:nowrap}
