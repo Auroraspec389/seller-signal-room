@@ -6,25 +6,34 @@
 <title>Seller Signal Room — Reviews, Returns, Ads. One Prioritized Board.</title>
 <meta name="description" content="Join marketplace reviews, return reasons, and ad search terms into a prioritized 7-day operations sprint. Deterministic scoring, local-first, $0 to run.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23ffb454'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%230b1020'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=19">
+<link rel="stylesheet" href="styles.css?v=20">
 </head>
 <body>
 <header class="topbar">
   <div class="brand"><span class="brand-mark">◉</span> Seller Signal Room</div>
   <nav>
-    <a href="#board">Board</a><a href="#sprint">7-Day Sprint</a><a href="#import">Your Data</a><a href="#method">Method</a>
+    <a href="#board" data-i18n="navBoard">Board</a><a href="#sprint" data-i18n="navSprint">7-Day Sprint</a><a href="#import" data-i18n="navData">Your Data</a><a href="#method" data-i18n="navMethod">Method</a>
+  <select id="langSel" aria-label="Language">
+      <option value="en">English</option><option value="zh">中文(简体)</option>
+      <option value="zh-TW">中文(繁體)</option><option value="de">Deutsch</option>
+      <option value="es">Español</option><option value="fr">Français</option>
+      <option value="it">Italiano</option><option value="pt">Português</option>
+      <option value="ja">日本語</option><option value="ko">한국어</option>
+      <option value="vi">Tiếng Việt</option><option value="th">ไทย</option>
+      <option value="hi">हिन्दी</option><option value="ta">தமிழ்</option>
+    </select>
   </nav>
 </header>
 
 <section class="hero">
-  <p class="eyebrow">For solo sellers &amp; small ops teams</p>
-  <h1>Reviews, Returns, Ads —<br>One Prioritized Board.</h1>
+  <p class="eyebrow" data-i18n="eyebrow">For solo sellers &amp; small ops teams</p>
+  <h1 data-i18n="h1">Reviews, Returns, Ads — One Prioritized Board.</h1>
   <p class="lede">Three consoles, three kinds of noise. Seller Signal Room joins them,
   clusters the real issues, scores impact with a formula you can inspect, and hands you
   this week's work in priority order.</p>
   <div class="hero-actions">
-    <button id="trySample" class="btn primary">Try the sample store</button>
-    <a class="btn ghost" href="#import">Use your own CSVs</a>
+    <button id="trySample" class="btn primary" data-i18n="trySample">Try the sample store</button>
+    <a class="btn ghost" href="#import" data-i18n="useOwn">Use your own CSVs</a>
   </div>
   <p class="fineprint">Sample data is fictional. Your CSVs are analyzed in your browser and never uploaded.</p>
 </section>
@@ -49,7 +58,7 @@
   <section id="summary" class="summary" aria-label="Summary"></section>
 
   <section id="board">
-    <h2>Priority board</h2>
+    <h2 data-i18n="boardH">Priority board</h2>
     <p class="section-note">Every score shows its inputs. No black box: frequency × severity + revenue exposure ÷ 25. In FBA mode, delivery and carrier/FC packaging damage are Amazon-logistics issues: they stay visible for reimbursement claims but do not take Fix-now slots.</p>
     <div id="lanes" class="lanes"></div>
   </section>
@@ -59,14 +68,14 @@
   <section id="adPlan"></section>
 
   <section id="sprint">
-    <h2>Your 7-day sprint</h2>
+    <h2 data-i18n="sprintH">Your 7-day sprint</h2>
     <p class="section-note">Generated from the top clusters' playbook actions, sequenced Fix now → This week.</p>
     <ol id="sprintList" class="sprint"></ol>
   </section>
 </main>
 
 <section id="import" class="import">
-  <h2>Bring your own signals</h2>
+  <h2 data-i18n="importH">Bring your own signals</h2>
   <p class="section-note">Paste or upload CSV, XLSX, TXT/TSV (Amazon report), ODS or SpreadsheetML files — parsed locally, no library, nothing uploaded. Headers may be in any order and in English, Chinese, Spanish, German, French, Italian, Portuguese or Japanese. Reviews without a <code>cluster_id</code> column are
   clustered by the published keyword taxonomy. Everything runs locally.</p>
   <div class="import-grid">
@@ -100,7 +109,7 @@
 </section>
 
 <section id="method" class="method">
-  <h2>Method, in the open</h2>
+  <h2 data-i18n="methodH">Method, in the open</h2>
   <div class="formula">
     <code>Impact Score = (Signal Frequency × Severity Weight) + (Revenue Exposure USD / 25)</code>
     <ul>
@@ -120,7 +129,7 @@
   Runs at $0/month on Amplify Basic · Sample data fictional</p>
 </footer>
 
-<script src="data.js?v=19"></script>
-<script src="app.js?v=19"></script>
+<script src="data.js?v=20"></script>
+<script src="app.js?v=20"></script>
 </body>
 </html>

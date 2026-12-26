@@ -7,6 +7,88 @@ const money = (n) => "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+
+/* ---- i18n: UI language switcher (Seller Central language set) ---- */
+const I18N = {
+  en: { navBoard:"Board", navSprint:"7-Day Sprint", navData:"Your Data", navMethod:"Method",
+    eyebrow:"For solo sellers & small ops teams", h1:"Reviews, Returns, Ads — One Prioritized Board.",
+    trySample:"Try the sample store", useOwn:"Use your own data", boardH:"Priority board",
+    sprintH:"Your 7-day sprint", importH:"Bring your own signals", methodH:"Method, in the open",
+    fixNow:"Fix now", thisWeek:"This week", monitor:"Monitor", adPlanH:"Ad action plan" },
+  zh: { navBoard:"看板", navSprint:"7天冲刺", navData:"你的数据", navMethod:"方法",
+    eyebrow:"为个人卖家与小型运营团队而作", h1:"评论、退货、广告 — 一块优先级看板。",
+    trySample:"试用示例店铺", useOwn:"使用我自己的数据", boardH:"优先级看板",
+    sprintH:"你的7天冲刺计划", importH:"导入你的数据", methodH:"方法，完全公开",
+    fixNow:"立即修复", thisWeek:"本周处理", monitor:"观察", adPlanH:"广告行动方案" },
+  "zh-TW": { navBoard:"看板", navSprint:"7天衝刺", navData:"你的資料", navMethod:"方法",
+    eyebrow:"為個人賣家與小型營運團隊而作", h1:"評論、退貨、廣告 — 一塊優先級看板。",
+    trySample:"試用範例店鋪", useOwn:"使用我自己的資料", boardH:"優先級看板",
+    sprintH:"你的7天衝刺計畫", importH:"匯入你的資料", methodH:"方法，完全公開",
+    fixNow:"立即修復", thisWeek:"本週處理", monitor:"觀察", adPlanH:"廣告行動方案" },
+  es: { navBoard:"Tablero", navSprint:"Plan de 7 días", navData:"Tus datos", navMethod:"Método",
+    eyebrow:"Para vendedores independientes y equipos pequeños", h1:"Reseñas, devoluciones, anuncios — un tablero priorizado.",
+    trySample:"Probar la tienda de ejemplo", useOwn:"Usar mis datos", boardH:"Tablero de prioridades",
+    sprintH:"Tu plan de 7 días", importH:"Importa tus datos", methodH:"Método, transparente",
+    fixNow:"Corregir ya", thisWeek:"Esta semana", monitor:"Observar", adPlanH:"Plan de acción publicitaria" },
+  de: { navBoard:"Board", navSprint:"7-Tage-Plan", navData:"Ihre Daten", navMethod:"Methode",
+    eyebrow:"Für Solo-Verkäufer & kleine Ops-Teams", h1:"Bewertungen, Retouren, Ads — ein priorisiertes Board.",
+    trySample:"Beispiel-Shop testen", useOwn:"Eigene Daten nutzen", boardH:"Prioritäten-Board",
+    sprintH:"Ihr 7-Tage-Plan", importH:"Eigene Daten importieren", methodH:"Methode, offen gelegt",
+    fixNow:"Sofort beheben", thisWeek:"Diese Woche", monitor:"Beobachten", adPlanH:"Ads-Aktionsplan" },
+  fr: { navBoard:"Tableau", navSprint:"Plan 7 jours", navData:"Vos données", navMethod:"Méthode",
+    eyebrow:"Pour vendeurs solo & petites équipes", h1:"Avis, retours, pubs — un tableau priorisé.",
+    trySample:"Essayer la boutique démo", useOwn:"Utiliser mes données", boardH:"Tableau des priorités",
+    sprintH:"Votre plan de 7 jours", importH:"Importez vos données", methodH:"Méthode, en toute transparence",
+    fixNow:"Corriger maintenant", thisWeek:"Cette semaine", monitor:"Surveiller", adPlanH:"Plan d'action publicitaire" },
+  it: { navBoard:"Bacheca", navSprint:"Piano 7 giorni", navData:"I tuoi dati", navMethod:"Metodo",
+    eyebrow:"Per venditori singoli e piccoli team", h1:"Recensioni, resi, ads — una bacheca prioritizzata.",
+    trySample:"Prova il negozio demo", useOwn:"Usa i miei dati", boardH:"Bacheca delle priorità",
+    sprintH:"Il tuo piano di 7 giorni", importH:"Importa i tuoi dati", methodH:"Metodo, trasparente",
+    fixNow:"Correggi ora", thisWeek:"Questa settimana", monitor:"Monitora", adPlanH:"Piano d'azione ads" },
+  pt: { navBoard:"Quadro", navSprint:"Plano de 7 dias", navData:"Seus dados", navMethod:"Método",
+    eyebrow:"Para vendedores solo e equipes pequenas", h1:"Avaliações, devoluções, anúncios — um quadro priorizado.",
+    trySample:"Testar a loja de exemplo", useOwn:"Usar meus dados", boardH:"Quadro de prioridades",
+    sprintH:"Seu plano de 7 dias", importH:"Importe seus dados", methodH:"Método, transparente",
+    fixNow:"Corrigir agora", thisWeek:"Esta semana", monitor:"Monitorar", adPlanH:"Plano de ação de anúncios" },
+  ja: { navBoard:"ボード", navSprint:"7日間プラン", navData:"あなたのデータ", navMethod:"手法",
+    eyebrow:"個人セラーと小規模チームのために", h1:"レビュー、返品、広告 — 優先順位ボードひとつに。",
+    trySample:"サンプルストアを試す", useOwn:"自分のデータを使う", boardH:"優先順位ボード",
+    sprintH:"あなたの7日間プラン", importH:"データをインポート", methodH:"手法を公開",
+    fixNow:"今すぐ修正", thisWeek:"今週", monitor:"様子見", adPlanH:"広告アクションプラン" },
+  ko: { navBoard:"보드", navSprint:"7일 플랜", navData:"내 데이터", navMethod:"방법",
+    eyebrow:"개인 셀러와 소규모 운영팀을 위해", h1:"리뷰, 반품, 광고 — 하나의 우선순위 보드.",
+    trySample:"샘플 스토어 체험", useOwn:"내 데이터 사용", boardH:"우선순위 보드",
+    sprintH:"7일 실행 플랜", importH:"데이터 가져오기", methodH:"방법 공개",
+    fixNow:"즉시 수정", thisWeek:"이번 주", monitor:"모니터링", adPlanH:"광고 실행 계획" },
+  vi: { navBoard:"Bảng", navSprint:"Kế hoạch 7 ngày", navData:"Dữ liệu của bạn", navMethod:"Phương pháp",
+    eyebrow:"Cho người bán cá nhân & đội nhỏ", h1:"Đánh giá, trả hàng, quảng cáo — một bảng ưu tiên.",
+    trySample:"Thử cửa hàng mẫu", useOwn:"Dùng dữ liệu của tôi", boardH:"Bảng ưu tiên",
+    sprintH:"Kế hoạch 7 ngày của bạn", importH:"Nhập dữ liệu của bạn", methodH:"Phương pháp minh bạch",
+    fixNow:"Sửa ngay", thisWeek:"Tuần này", monitor:"Theo dõi", adPlanH:"Kế hoạch quảng cáo" },
+  th: { navBoard:"บอร์ด", navSprint:"แผน 7 วัน", navData:"ข้อมูลของคุณ", navMethod:"วิธีการ",
+    eyebrow:"สำหรับผู้ขายรายย่อยและทีมเล็ก", h1:"รีวิว คืนสินค้า โฆษณา — บอร์ดจัดลำดับเดียว",
+    trySample:"ลองร้านตัวอย่าง", useOwn:"ใช้ข้อมูลของฉัน", boardH:"บอร์ดลำดับความสำคัญ",
+    sprintH:"แผน 7 วันของคุณ", importH:"นำเข้าข้อมูลของคุณ", methodH:"วิธีการที่โปร่งใส",
+    fixNow:"แก้ทันที", thisWeek:"สัปดาห์นี้", monitor:"ติดตาม", adPlanH:"แผนปฏิบัติการโฆษณา" },
+  hi: { navBoard:"बोर्ड", navSprint:"7-दिन योजना", navData:"आपका डेटा", navMethod:"विधि",
+    eyebrow:"एकल विक्रेताओं और छोटी टीमों के लिए", h1:"समीक्षाएँ, रिटर्न, विज्ञापन — एक प्राथमिकता बोर्ड।",
+    trySample:"नमूना स्टोर आज़माएँ", useOwn:"मेरा डेटा उपयोग करें", boardH:"प्राथमिकता बोर्ड",
+    sprintH:"आपकी 7-दिन योजना", importH:"अपना डेटा आयात करें", methodH:"विधि, पारदर्शी",
+    fixNow:"अभी ठीक करें", thisWeek:"इस सप्ताह", monitor:"निगरानी", adPlanH:"विज्ञापन कार्य योजना" },
+  ta: { navBoard:"பலகை", navSprint:"7 நாள் திட்டம்", navData:"உங்கள் தரவு", navMethod:"முறை",
+    eyebrow:"தனி விற்பனையாளர்கள் மற்றும் சிறு குழுக்களுக்கு", h1:"மதிப்புரைகள், திருப்பங்கள், விளம்பரங்கள் — ஒரு முன்னுரிமை பலகை.",
+    trySample:"மாதிரி கடையை முயற்சிக்கவும்", useOwn:"என் தரவைப் பயன்படுத்தவும்", boardH:"முன்னுரிமை பலகை",
+    sprintH:"உங்கள் 7 நாள் திட்டம்", importH:"உங்கள் தரவை இறக்குமதி செய்யவும்", methodH:"முறை, வெளிப்படையாக",
+    fixNow:"இப்போதே சரிசெய்", thisWeek:"இந்த வாரம்", monitor:"கண்காணி", adPlanH:"விளம்பர செயல் திட்டம்" },
+};
+let lang = localStorage.getItem("ssr-lang") || "en";
+const t = (k) => (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k;
+function applyLang() {
+  document.documentElement.lang = lang;
+  document.querySelectorAll("[data-i18n]").forEach((el) => { el.textContent = t(el.dataset.i18n); });
+  const sel = $("#langSel"); if (sel) sel.value = lang;
+}
+
 const TAX = Object.fromEntries(window.SAMPLE_DATA.taxonomy.map((t) => [t.cluster_id, t]));
 let current = null;
 let fulfillmentMode = "fba"; // {name, kind, reviews, returns, terms, board}
@@ -147,7 +229,7 @@ function adPlan(product) {
     <td>${x.sales ? (100 * x.acos).toFixed(0) + "%" : "—"}</td><td>${action}</td></tr>`;
   const negList = [...tierA, ...tierB2].map((x) => x.term).join("\n");
   const savedA = tierA.reduce((s, x) => s + x.spend, 0);
-  return `<h2>Ad action plan</h2>
+  return `<h2>${t("adPlanH")}</h2>
   <p class="section-note">Negative-keyword tiers use your product price (${money(price)}) as the yardstick:
   a term that burns more than half a unit's price with nothing back is urgent. Relevance = the term
   shares wording with your product name or a known problem keyword. Account ACOS here: ${acctAcos ? (100 * acctAcos).toFixed(1) + "%" : "—"}.</p>
@@ -201,7 +283,7 @@ function render(product) {
     <div class="stat"><div class="num">${top ? esc(top.label) : "—"}</div><div class="lbl">top priority · impact ${top ? top.score.toFixed(1) : "0"}</div></div>
     ${adsLine || returnsLine ? `<div class="stat wide"><div class="lbl">${esc([adsLine, returnsLine].filter(Boolean).join("  ·  "))}</div></div>` : ""}`;
 
-  const lanes = [["fix", "Fix now", "≥ 100"], ["week", "This week", "40–99"], ["monitor", "Monitor", "< 40"]];
+  const lanes = [["fix", t("fixNow"), "≥ 100"], ["week", t("thisWeek"), "40–99"], ["monitor", t("monitor"), "< 40"]];
   $("#lanes").innerHTML = lanes.map(([band, title, range]) => {
     const items = board.filter((c) => c.band === band);
     return `<div class="lane"><h3><span class="dot ${band}"></span>${title} <small style="color:var(--muted)">${range}</small></h3>
@@ -793,3 +875,11 @@ $("#fillSample").addEventListener("click", () => {
   $("#inTerms").value = toCsv(p.terms, ["product_id","term_id","term","clicks","spend_usd","orders","revenue_usd","intent","cluster_id"]);
   $("#importMsg").textContent = "Sample CSVs loaded (NorthLoop TrailFlask 750). Now click Analyze my signals — you should get the same board as the sample store.";
 });
+
+$("#langSel").addEventListener("change", (e) => {
+  lang = e.target.value;
+  localStorage.setItem("ssr-lang", lang);
+  applyLang();
+  if (current) render(current);
+});
+applyLang();
