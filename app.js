@@ -100,7 +100,8 @@ function render(product) {
   const zeroOrderSpend = product.terms.filter((x) => !(Number(x.orders) > 0))
     .reduce((s, x) => s + (Number(x.spend_usd) || 0), 0);
   const returnUnits = product.returns.reduce((s, x) => s + (Number(x.count) || 0), 0);
-  const refundNote = returnUnits && !totalRefunds ? " · refund amount not in this export, so refunds count as $0" : "";
+  const refundNote = product.refundEstimated ? " · refunds estimated from unit/ASIN price"
+    : returnUnits && !totalRefunds ? " · refund amount not in this export, so refunds count as $0 — add a unit price below to estimate" : "";
   const adsLine = product.terms.length
     ? `Ads: ${money(adSpend)} spend · ${money(adSales)} sales · ${adOrders} orders` +
       (adSales ? ` · ACOS ${(100 * adSpend / adSales).toFixed(1)}%` : "") +
@@ -228,7 +229,8 @@ const ALIASES = {
   revenue_usd: ["revenue_usd","revenue","sales","7天总销售额","总销售额","销售额","收入"],
   cluster_id: ["cluster_id","cluster","分类"],
   intent: ["intent","意图"],
-  note: ["note","buyer note","buyer comment","买家退货备注","买家备注","备注"],
+  note: ["note","buyer note","buyer comment","customer-comments","customer comments","买家退货备注","买家备注","备注"],
+  asin: ["asin","ASIN"],
 };
 const normKey = (k) => String(k).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
 function pick(row, field) {
@@ -249,7 +251,7 @@ function normalize(kind, rows) {
     } else if (kind === "returns") {
       const reason = [pick(r, "reason_text"), pick(r, "note")].filter(Boolean).join(" — ");
       if (!reason) continue;
-      out.push({ reason_text: reason, count: num(pick(r, "count")) || 1,
+      out.push({ reason_text: reason, asin: pick(r, "asin"), count: num(pick(r, "count")) || 1,
         refund_total_usd: num(pick(r, "refund_total_usd")), cluster_id: pick(r, "cluster_id") });
     } else {
       const term = pick(r, "term");
@@ -260,6 +262,22 @@ function normalize(kind, rows) {
     }
   }
   return out;
+}
+
+/* Search-term reports repeat the same term per date/campaign: aggregate first,
+   otherwise per-row clicks are too small to judge zero-order waste. */
+function aggregateTerms(terms) {
+  const by = new Map();
+  for (const t of terms) {
+    const key = t.term.toLowerCase().trim();
+    const cur = by.get(key);
+    if (!cur) { by.set(key, { ...t }); continue; }
+    cur.clicks += t.clicks; cur.spend_usd += t.spend_usd;
+    cur.orders += t.orders; cur.revenue_usd += t.revenue_usd;
+    if (!cur.cluster_id) cur.cluster_id = t.cluster_id;
+    if (!cur.intent) cur.intent = t.intent;
+  }
+  return [...by.values()];
 }
 
 /* Minimal XLSX reader: unzip (native DecompressionStream) + sheet XML.
@@ -347,7 +365,7 @@ $("#runImport").addEventListener("click", () => {
   }
   const reviews = normalize("reviews", parseCsv(raw[0]));
   const returns = normalize("returns", parseCsv(raw[1]));
-  const terms = normalize("terms", parseCsv(raw[2]));
+  const terms = aggregateTerms(normalize("terms", parseCsv(raw[2])));
   if (!reviews.length && !returns.length && !terms.length) {
     $("#importMsg").textContent = "No usable rows found. Check the header row (e.g. rating/title/body, reason/count/refund, search term/clicks/spend/orders) — or click Fill with sample CSVs to test.";
     return;
@@ -378,9 +396,22 @@ $("#runImport").addEventListener("click", () => {
       t.intent = t.cluster_id === "CL10" ? "buy" : "problem";
     }
   }
-  $("#importMsg").textContent = `Analyzed locally: ${reviews.length} reviews, ${returns.length} return rows, ${terms.length} search terms. Nothing was uploaded.`;
+  const unitPrice = num($("#refundPerUnit").value);
+  const asinPrices = {};
+  for (const line of $("#asinPrices").value.split("\n")) {
+    const m = line.match(/([A-Za-z0-9]{10})\s*[=,\t ]\s*([\d.]+)/);
+    if (m) asinPrices[m[1].toUpperCase()] = Number(m[2]);
+  }
+  let refundEstimated = false;
+  for (const r of returns) {
+    if (!r.refund_total_usd) {
+      const price = asinPrices[String(r.asin || "").toUpperCase()] || unitPrice;
+      if (price) { r.refund_total_usd = price * r.count; refundEstimated = true; }
+    }
+  }
+  $("#importMsg").textContent = `Analyzed locally: ${reviews.length} reviews, ${returns.length} return rows, ${terms.length} search terms (aggregated). Nothing was uploaded.`;
   renderTabs("");
-  render({ name: "Your product", kind: "Imported data", reviews, returns, terms });
+  render({ name: "Your product", kind: "Imported data", reviews, returns, terms, refundEstimated });
 });
 
 $("#exportMd").addEventListener("click", () => {
