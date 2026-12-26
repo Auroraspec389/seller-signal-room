@@ -1,0 +1,14 @@
+{
+  // Seller Signal Room is a plain static site: no dependencies, no bundler.
+  // The build step only copies the four site files into dist/ for publishing.
+  "name": "seller-signal-room",
+  "deploy": {
+    "install": "echo \"seller-signal-room: static site, no dependencies to install\"",
+    "build": "mkdir -p dist && cp index.html styles.css app.js data.js dist/",
+    "output_directory": "dist"
+  },
+  "env": {
+    "preview": {},
+    "production": {}
+  }
+}

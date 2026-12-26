@@ -29,7 +29,7 @@ merges into the repo, and issues the next round of prompts. Inbox folders:
 - [x] Muse: MVP built & pushed 2026-12-26 (sample store x3 products, board, sprint, CSV import, export)
 - [x] WorkBuddy: MVP browser QA passed 2026-12-26 (wb-20261226-mvp-qa; board, lanes, sprint, product switch, no console/layout errors)
 - [x] Yang+Muse: repo connected to Amplify in AWS console 2026-12-26 (GitHub access limited to this repo, branch main, framework Other, no database/auth)
-- [ ] Amplify production deploy verified live at https://seller-signal-room.amplify.app (first deploy failed: default build spec ran `npm install` on a static site with no package.json; fixed by adding amplify.yml with no build step, awaiting redeploy)
+- [ ] Amplify production deploy verified live at https://seller-signal-room.amplify.app (first two deploys failed: default install command `npm install` on a static site with no package.json. This is the new Amplify Gen 3 console, which reads amplify.jsonc, not amplify.yml; fixed by committing amplify.jsonc with echo install/build copying the four static files to dist/, awaiting redeploy)
 
 ## Decisions log
 - 2026-12-25: Enter AWS Amplify Your Ideas, #workplace-efficiency, Seller Signal Room.
