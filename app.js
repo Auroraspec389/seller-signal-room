@@ -949,7 +949,7 @@ for (const [id, key] of [["#wFreq", "freq"], ["#wMoney", "money"]]) {
   $(id).addEventListener("input", (e) => {
     weights[key] = Number(e.target.value);
     $(id + "Val").textContent = weights[key].toFixed(1) + "×";
-    if (current) { current.board = buildBoard(current); render(current); }
+    if (current) { render(current); }
   });
 }
 document.addEventListener("click", (e) => {
