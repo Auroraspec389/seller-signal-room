@@ -21,7 +21,12 @@ exports, and it clusters the underlying issues, scores each cluster by signal
 frequency, severity, and money exposure, and hands back a prioritized board —
 Fix now, This week, Monitor — plus a concrete 7-day operations sprint. A separate
 "Amplify" lane collects what buyers already praise, because strengths deserve
-protection while you repair weaknesses.
+protection while you repair weaknesses. An Ad action plan then turns the same
+search-term report into executable moves: negative-keyword tiers (irrelevant
+zero-order terms that burned more than half the product price are urgent
+negative-exact candidates; irrelevant-but-converting terms are capped and
+watched, not killed) and a scale-up table of proven low-ACOS terms to harvest
+into exact-match campaigns with the freed budget.
 
 ## Why everything runs in the browser
 
@@ -84,16 +89,18 @@ parsers. Every import fix in this project came from that gap.
 ## What I would do differently
 
 I would write the import layer's tests before the dashboard. The scoring engine
-was the fun part; the parsers were where trust was won or lost. I would also add
-local persistence earlier — saving weekly snapshots so a seller can see whether
-last week's fix actually moved the signal — and I would resist adding a backend
+was the fun part; the parsers were where trust was won or lost — the test suite
+(`node --test`, no dependencies) now covers header mapping in Chinese and
+Spanish, clustering, scoring, and the ad tiers. Weekly snapshots, sprint
+check-off, and false-positive dismissal all persist locally in the browser, so
+a seller can see whether last week's fix moved the signal. I would resist adding a backend
 until a feature truly needs one, because a paused backend during judging is a
 demo that does not load.
 
 ## What it costs to run
 
 $0 per month. The app is static files on the Amplify Basic free tier; analysis,
-exports (PDF/PNG/CSV), and report generation all happen on the visitor's device.
+exports (PDF/PNG/CSV, including the ad plan), a 14-language UI matching the seller-console language set, and report generation all happen on the visitor's device.
 There is no database to pause, no API bill, and nothing to scale until real users
 ask for saved projects.
 
