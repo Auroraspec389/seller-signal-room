@@ -301,6 +301,10 @@ const ALIASES = {
   asin: ["asin","ASIN"],
 };
 const normKey = (k) => String(k).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
+function pickKey(row, field) {
+  const wanted = ALIASES[field].map(normKey);
+  return Object.keys(row).find((k) => wanted.includes(normKey(k))) || null;
+}
 function pick(row, field) {
   const wanted = ALIASES[field].map(normKey);
   for (const [k, v] of Object.entries(row)) if (wanted.includes(normKey(k)) && String(v).trim() !== "") return v;
@@ -489,9 +493,10 @@ $("#runImport").addEventListener("click", () => {
     $("#importMsg").textContent = "One box contains binary data (an .xlsx read as text). Please re-upload the .xlsx file with the file picker, or paste CSV text instead.";
     return;
   }
-  const reviews = normalize("reviews", parseCsv(raw[0]));
-  const returns = normalize("returns", parseCsv(raw[1]));
-  const rawTerms = normalize("terms", parseCsv(raw[2]));
+  const parsed = raw.map((x) => parseCsv(x));
+  const reviews = normalize("reviews", parsed[0]);
+  const returns = normalize("returns", parsed[1]);
+  const rawTerms = normalize("terms", parsed[2]);
   const terms = aggregateTerms(rawTerms);
   if (!reviews.length && !returns.length && !terms.length) {
     $("#importMsg").textContent = "No usable rows found. Check the header row (e.g. rating/title/body, reason/count/refund, search term/clicks/spend/orders) — or click Fill with sample CSVs to test.";
@@ -564,6 +569,18 @@ $("#runImport").addEventListener("click", () => {
     }
   }
   $("#importMsg").textContent = `Analyzed locally: ${reviews.length} reviews, ${returns.length} return rows, ${terms.length} search terms (aggregated). Nothing was uploaded.`;
+  const mapRow = (label, rows, fields) => {
+    if (!rows.length) return `<tr><th>${label}</th><td>no rows</td></tr>`;
+    const parts = fields.map((f) => {
+      const k = pickKey(rows[0], f);
+      return k ? `${f} \u2190 \u201c${esc(k)}\u201d` : `${f} \u2190 <em>not found</em>`;
+    });
+    return `<tr><th>${label}<br><span class="fineprint">${rows.length} rows</span></th><td>${parts.join("<br>")}</td></tr>`;
+  };
+  $("#importStats").innerHTML = `<p class="fineprint">Field mapping detected \u2014 check before trusting the board:</p>
+    <table>${mapRow("Reviews", parsed[0], ["title", "body", "rating"])}
+    ${mapRow("Returns", parsed[1], ["reason_text", "count", "refund_total_usd"])}
+    ${mapRow("Search terms", parsed[2], ["term", "clicks", "spend_usd", "orders", "revenue_usd"])}</table>`;
   renderTabs("");
   render({ name: "Your product", kind: "Imported data", reviews, returns, terms, refundEstimated, refundSource });
 });
