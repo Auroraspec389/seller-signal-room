@@ -90,3 +90,6 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px;text-ali
 .weights{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin:14px 0}
 .weights label{display:flex;gap:10px;align-items:center;color:var(--muted)}
 .weights input[type=range]{accent-color:#ffb454}
+
+.sprint li.done{opacity:.55}.sprint li.done div{text-decoration:line-through}
+.sprint .check{margin-right:10px}.score .up{color:#ff8a8a}.score .down{color:#8affc1}
