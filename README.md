@@ -27,7 +27,16 @@ prioritized 7-day operations sprint: **Fix now / This week / Monitor**.
    has quantity but no refund amount, refunds are estimated at the most
    common single-order price from the ads report (manual/ASIN price override
    available), and labelled as estimated.
-4. Export the 7-day sprint as Markdown or CSV.
+4. Act on the **Ad action plan**: negative-keyword tiers (urgent negative-exact
+   for irrelevant zero-order terms, watch-and-cap for irrelevant-but-converting,
+   bid-down candidates for high-ACOS relevant terms) and a scale-up table of
+   proven low-ACOS terms to fund with the freed budget.
+5. Drag frequency/money **weight sliders** to re-rank live, copy an evidence
+   summary per cluster, check off the 7-day sprint, dismiss false positives,
+   and save weekly **snapshots** to see score deltas — all persisted locally.
+6. Export PDF/PNG/CSV/Markdown reports (board + ad plan + sprint).
+7. UI in **14 languages** (the seller-console language set); import headers in
+   English, Chinese, Spanish, German, French, Italian, Portuguese, Japanese.
 
 ## Impact score (deterministic, inspectable)
 

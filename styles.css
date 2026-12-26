@@ -93,3 +93,11 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px;text-ali
 
 .sprint li.done{opacity:.55}.sprint li.done div{text-decoration:line-through}
 .sprint .check{margin-right:10px}.score .up{color:#ff8a8a}.score .down{color:#8affc1}
+
+.hero-preview{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:34px 0 8px;max-width:980px}
+.hp-lane{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:14px}
+.hp-lane h3{margin:0 0 10px;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.hp-lane.fix h3{color:#ff8a8a}.hp-lane.week h3{color:#ffb454}.hp-lane.monitor h3{color:#8affc1}
+.hp-card{background:rgba(255,255,255,.05);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:.95rem}
+.hp-card b{float:right;color:#ffb454}.hp-card small{display:block;color:var(--muted);margin-top:4px}
+@media(max-width:760px){.hero-preview{grid-template-columns:1fr}}
