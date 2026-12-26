@@ -94,11 +94,25 @@ function render(product) {
 
   const totalRefunds = board.reduce((s, c) => s + c.refunds, 0);
   const totalWasted = board.reduce((s, c) => s + c.wastedSpend, 0);
+  const adSpend = product.terms.reduce((s, x) => s + (Number(x.spend_usd) || 0), 0);
+  const adSales = product.terms.reduce((s, x) => s + (Number(x.revenue_usd) || 0), 0);
+  const adOrders = product.terms.reduce((s, x) => s + (Number(x.orders) || 0), 0);
+  const zeroOrderSpend = product.terms.filter((x) => !(Number(x.orders) > 0))
+    .reduce((s, x) => s + (Number(x.spend_usd) || 0), 0);
+  const returnUnits = product.returns.reduce((s, x) => s + (Number(x.count) || 0), 0);
+  const refundNote = returnUnits && !totalRefunds ? " · refund amount not in this export, so refunds count as $0" : "";
+  const adsLine = product.terms.length
+    ? `Ads: ${money(adSpend)} spend · ${money(adSales)} sales · ${adOrders} orders` +
+      (adSales ? ` · ACOS ${(100 * adSpend / adSales).toFixed(1)}%` : "") +
+      ` · zero-order spend ${money(zeroOrderSpend)} (exploration; only problem-keyword terms count as waste above)`
+    : "";
+  const returnsLine = returnUnits ? `Returns: ${returnUnits} units${refundNote}` : "";
   const top = board.find((c) => c.band === "fix") || board[0];
   $("#summary").innerHTML = `
     <div class="stat"><div class="num">${esc(product.name)}</div><div class="lbl">${esc(product.kind || "Your product")} · ${product.reviews.length} reviews · ${product.terms.length} search terms</div></div>
     <div class="stat"><div class="num">${money(totalRefunds + totalWasted)}</div><div class="lbl">revenue exposure (${money(totalRefunds)} refunds + ${money(totalWasted)} zero-order problem-term spend)</div></div>
-    <div class="stat"><div class="num">${top ? esc(top.label) : "—"}</div><div class="lbl">top priority · impact ${top ? top.score.toFixed(1) : "0"}</div></div>`;
+    <div class="stat"><div class="num">${top ? esc(top.label) : "—"}</div><div class="lbl">top priority · impact ${top ? top.score.toFixed(1) : "0"}</div></div>
+    ${adsLine || returnsLine ? `<div class="stat wide"><div class="lbl">${esc([adsLine, returnsLine].filter(Boolean).join("  ·  "))}</div></div>` : ""}`;
 
   const lanes = [["fix", "Fix now", "≥ 100"], ["week", "This week", "40–99"], ["monitor", "Monitor", "< 40"]];
   $("#lanes").innerHTML = lanes.map(([band, title, range]) => {
@@ -155,11 +169,32 @@ function clusterByKeywords(text, fallback = "CL10") {
   return clusterMatch(text, fallback).id;
 }
 
+const EXTRA_KEYWORDS = {
+  CL01: "too small;too big;wrong size;size;dimension;length;width;height;inch;pack of;count",
+  CL02: "broke;broken;defective;defect;stopped working;not working;flicker;flickering;buzzing;humming;overheating;melted;burned out;died;lifespan;quality",
+  CL03: "damaged;crushed;packaging;arrived broken;missing parts;missing piece",
+  CL04: "manual;instructions;install;installation;how to;setup;set up;reset;confusing",
+  CL05: "dim;not bright;brightness;lumen;lumens;watt equivalent;battery;charge;runtime;weak;dark;glow",
+  CL06: "smell;odor;plastic;material;cheap;flimsy;color;colour;yellow;warm white;cool white;daylight;kelvin",
+  CL07: "compatible;compatibility;socket;base;e26;e12;gu10;voltage;dimmer;fixture;fitting;adapter;plug;thread;doesn't fit;not fit",
+  CL08: "delivery;shipping;arrived late;never arrived;lost package;late",
+  CL09: "expensive;overpriced;price;cheaper;value for money;discount",
+  CL10: "love;great;perfect;excellent;best;recommend;amazing;wonderful",
+};
+
 function clusterMatch(text, fallback = "CL10") {
-  const hay = text.toLowerCase();
+  const hay = ` ${text.toLowerCase()} `;
+  const hit = (k) => {
+    k = k.trim().toLowerCase();
+    if (!k) return false;
+    // short words need boundaries so "dim" does not match "dimmer"
+    return k.length <= 4 ? new RegExp(`\\b${k.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}\\b`).test(hay)
+      : hay.includes(k);
+  };
   let best = fallback, bestHits = 0;
   for (const t of window.SAMPLE_DATA.taxonomy) {
-    const hits = t.keywords.split(";").filter((k) => hay.includes(k.trim().toLowerCase())).length;
+    const words = `${t.keywords};${EXTRA_KEYWORDS[t.cluster_id] || ""}`.split(";");
+    const hits = words.filter(hit).length;
     if (hits > bestHits) { bestHits = hits; best = t.cluster_id; }
   }
   return { id: best, hits: bestHits };
