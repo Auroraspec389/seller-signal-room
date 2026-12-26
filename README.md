@@ -5,7 +5,7 @@
 Built for the AWS Amplify Your Ideas Competition (#workplace-efficiency).
 
 **Live demo:** https://seller-signal-room.amplify.app — no sign-up, click
-**Try the sample store**.
+**Try the sample store**. **Demo video:** https://youtu.be/jN6mDwTLcTo
 
 Solo marketplace sellers and small ops teams jump between three consoles every week:
 customer reviews, return reasons, and advertising search terms. Each one alone is

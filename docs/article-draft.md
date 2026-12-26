@@ -105,4 +105,5 @@ There is no database to pause, no API bill, and nothing to scale until real user
 ask for saved projects.
 
 Live app: https://seller-signal-room.amplify.app
+Demo video: https://youtu.be/jN6mDwTLcTo
 Code: https://github.com/Auroraspec389/seller-signal-room
