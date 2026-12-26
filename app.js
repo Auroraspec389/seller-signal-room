@@ -174,27 +174,153 @@ $("#trySample").addEventListener("click", () => {
   render(first);
 });
 
+/* --- Import: CSV paste/upload + XLSX upload, all parsed locally --- */
+const ALIASES = {
+  rating: ["rating","stars","star rating","review rating","评分","星级","星级评分"],
+  title: ["title","review title","headline","标题","评论标题"],
+  body: ["body","review","review text","review body","content","comment","评论","评论内容","内容","评价"],
+  reason_text: ["reason_text","reason","return reason","return reasons","reason text","退货原因","原因","退款原因"],
+  count: ["count","quantity","qty","units","return count","数量","退货数量","件数"],
+  refund_total_usd: ["refund_total_usd","refund","refund amount","refund total","refunds","退款","退款金额","退款总额"],
+  term: ["term","search term","customer search term","keyword","query","搜索词","客户搜索词","关键词"],
+  clicks: ["clicks","click","点击","点击量","点击次数"],
+  spend_usd: ["spend_usd","spend","cost","ad spend","花费","支出","广告花费","费用"],
+  orders: ["orders","order","purchases","conversions","订单","订单量","购买量","转化"],
+  revenue_usd: ["revenue_usd","revenue","sales","销售额","收入"],
+  cluster_id: ["cluster_id","cluster","分类"],
+  intent: ["intent","意图"],
+};
+const normKey = (k) => String(k).toLowerCase().replace(/[\s_\-()（）]/g, "");
+function pick(row, field) {
+  const wanted = ALIASES[field].map(normKey);
+  for (const [k, v] of Object.entries(row)) if (wanted.includes(normKey(k)) && String(v).trim() !== "") return v;
+  return "";
+}
+const num = (v) => Number(String(v ?? "").replace(/[$€¥,%\s]/g, "")) || 0;
+const looksBinary = (text) => text.startsWith("PK") || (text.match(/�/g) || []).length > 20;
+
+function normalize(kind, rows) {
+  const out = [];
+  for (const r of rows) {
+    if (kind === "reviews") {
+      const title = pick(r, "title"), body = pick(r, "body");
+      if (!title && !body) continue;
+      out.push({ title, body, rating: num(pick(r, "rating")), cluster_id: pick(r, "cluster_id") });
+    } else if (kind === "returns") {
+      const reason = pick(r, "reason_text");
+      if (!reason) continue;
+      out.push({ reason_text: reason, count: num(pick(r, "count")) || 1,
+        refund_total_usd: num(pick(r, "refund_total_usd")), cluster_id: pick(r, "cluster_id") });
+    } else {
+      const term = pick(r, "term");
+      if (!term) continue;
+      out.push({ term, clicks: num(pick(r, "clicks")), spend_usd: num(pick(r, "spend_usd")),
+        orders: num(pick(r, "orders")), revenue_usd: num(pick(r, "revenue_usd")),
+        intent: pick(r, "intent"), cluster_id: pick(r, "cluster_id") });
+    }
+  }
+  return out;
+}
+
+/* Minimal XLSX reader: unzip (native DecompressionStream) + sheet XML.
+   No third-party library, no network: the file never leaves the browser. */
+async function unzipEntry(buf, entries, name) {
+  const e = entries[name];
+  if (!e) return null;
+  const dv = new DataView(buf);
+  const start = e.localOffset + 30 + dv.getUint16(e.localOffset + 26, true) + dv.getUint16(e.localOffset + 28, true);
+  const comp = buf.slice(start, start + e.compSize);
+  if (e.method === 0) return comp;
+  const stream = new Blob([comp]).stream().pipeThrough(new DecompressionStream("deflate-raw"));
+  return await new Response(stream).arrayBuffer();
+}
+
+async function parseXlsxToCsv(buf) {
+  const dv = new DataView(buf);
+  let eocd = -1;
+  for (let i = buf.byteLength - 22; i >= 0; i--) if (dv.getUint32(i, true) === 0x06054b50) { eocd = i; break; }
+  if (eocd < 0) throw new Error("not an xlsx file");
+  const count = dv.getUint16(eocd + 10, true);
+  let p = dv.getUint32(eocd + 16, true);
+  const entries = {};
+  const dec = new TextDecoder();
+  for (let n = 0; n < count; n++) {
+    const nameLen = dv.getUint16(p + 28, true), extraLen = dv.getUint16(p + 30, true), commentLen = dv.getUint16(p + 32, true);
+    const name = dec.decode(new Uint8Array(buf, p + 46, nameLen));
+    entries[name] = { method: dv.getUint16(p + 10, true), compSize: dv.getUint32(p + 20, true), localOffset: dv.getUint32(p + 42, true) };
+    p += 46 + nameLen + extraLen + commentLen;
+  }
+  const xml = async (name) => {
+    const data = await unzipEntry(buf, entries, name);
+    return data ? new DOMParser().parseFromString(dec.decode(data), "application/xml") : null;
+  };
+  const sharedDoc = await xml("xl/sharedStrings.xml");
+  const shared = sharedDoc ? [...sharedDoc.getElementsByTagName("si")].map((si) =>
+    [...si.getElementsByTagName("t")].map((t) => t.textContent).join("")) : [];
+  const sheetName = entries["xl/worksheets/sheet1.xml"] ? "xl/worksheets/sheet1.xml"
+    : Object.keys(entries).find((k) => k.startsWith("xl/worksheets/") && k.endsWith(".xml"));
+  const sheet = await xml(sheetName);
+  if (!sheet) throw new Error("no worksheet found");
+  const colIndex = (ref) => { let n = 0; for (const ch of ref.replace(/\d/g, "")) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+  const rows = [];
+  for (const rowEl of sheet.getElementsByTagName("row")) {
+    const cells = [];
+    for (const c of rowEl.getElementsByTagName("c")) {
+      const idx = colIndex(c.getAttribute("r") || "A1");
+      const type = c.getAttribute("t");
+      const v = c.getElementsByTagName("v")[0]?.textContent ?? "";
+      cells[idx] = type === "s" ? (shared[Number(v)] ?? "")
+        : type === "inlineStr" ? [...c.getElementsByTagName("t")].map((t) => t.textContent).join("") : v;
+    }
+    rows.push(cells.map((x) => x ?? ""));
+  }
+  const headerAt = rows.findIndex((r) => r.filter((x) => String(x).trim()).length >= 2);
+  const table = rows.slice(Math.max(headerAt, 0)).filter((r) => r.some((x) => String(x).trim()));
+  const q = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  return table.map((r) => r.map(q).join(",")).join("\n");
+}
+
 for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns", "#inReturns"], ["#fileTerms", "#inTerms"]]) {
   $(fileId).addEventListener("change", async (e) => {
     const f = e.target.files[0];
-    if (f) $(areaId).value = await f.text();
+    if (!f) return;
+    try {
+      if (/\.xlsx$|\.xlsm$/i.test(f.name)) {
+        $(areaId).value = await parseXlsxToCsv(await f.arrayBuffer());
+        $("#importMsg").textContent = `${f.name} parsed locally into the box above. Repeat for the other files, then click Analyze my signals.`;
+      } else if (/\.xls$/i.test(f.name)) {
+        $("#importMsg").textContent = `${f.name} is the old .xls format. Please save it as .xlsx or CSV (UTF-8) in Excel and upload again.`;
+      } else {
+        $(areaId).value = await f.text();
+      }
+    } catch (err) {
+      $("#importMsg").textContent = `Could not read ${f.name} (${err.message}). Try saving it as CSV (UTF-8) in Excel and upload that instead.`;
+    }
   });
 }
 
 $("#runImport").addEventListener("click", () => {
-  const reviews = parseCsv($("#inReviews").value);
-  const returns = parseCsv($("#inReturns").value);
-  const terms = parseCsv($("#inTerms").value);
+  const raw = [$("#inReviews").value, $("#inReturns").value, $("#inTerms").value];
+  if (raw.some((x) => x.trim() && looksBinary(x))) {
+    $("#importMsg").textContent = "One box contains binary data (an .xlsx read as text). Please re-upload the .xlsx file with the file picker, or paste CSV text instead.";
+    return;
+  }
+  const reviews = normalize("reviews", parseCsv(raw[0]));
+  const returns = normalize("returns", parseCsv(raw[1]));
+  const terms = normalize("terms", parseCsv(raw[2]));
   if (!reviews.length && !returns.length && !terms.length) {
-    $("#importMsg").textContent = "Paste at least one CSV first — or try the sample store above.";
+    $("#importMsg").textContent = "No usable rows found. Check the header row (e.g. rating/title/body, reason/count/refund, search term/clicks/spend/orders) — or click Fill with sample CSVs to test.";
     return;
   }
   for (const r of reviews) if (!TAX[r.cluster_id]) r.cluster_id = clusterByKeywords(`${r.title || ""} ${r.body || ""}`);
   for (const r of returns) if (!TAX[r.cluster_id]) r.cluster_id = clusterByKeywords(r.reason_text || "");
-  for (const t of terms) if (!TAX[t.cluster_id]) t.cluster_id = clusterByKeywords(t.term || "");
+  for (const t of terms) {
+    if (!TAX[t.cluster_id]) t.cluster_id = clusterByKeywords(t.term || "");
+    if (!t.intent) t.intent = t.cluster_id === "CL10" ? "buy" : "problem";
+  }
   $("#importMsg").textContent = `Analyzed locally: ${reviews.length} reviews, ${returns.length} return rows, ${terms.length} search terms. Nothing was uploaded.`;
   renderTabs("");
-  render({ name: "Your product", kind: "Imported CSVs", reviews, returns, terms });
+  render({ name: "Your product", kind: "Imported data", reviews, returns, terms });
 });
 
 $("#exportMd").addEventListener("click", () => {

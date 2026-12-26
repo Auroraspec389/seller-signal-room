@@ -57,20 +57,20 @@
 
 <section id="import" class="import">
   <h2>Bring your own signals</h2>
-  <p class="section-note">Paste or upload three CSVs. Reviews without a <code>cluster_id</code> column are
+  <p class="section-note">Paste CSVs or upload CSV / XLSX files (parsed locally, no library, nothing uploaded). Reviews without a <code>cluster_id</code> column are
   clustered by the published keyword taxonomy. Everything runs locally.</p>
   <div class="import-grid">
-    <label>Reviews CSV
+    <label>Reviews CSV / XLSX
       <textarea id="inReviews" rows="6" spellcheck="false" placeholder="product_id,review_id,date,rating,title,body,cluster_id"></textarea>
-      <input type="file" id="fileReviews" accept=".csv,text/csv">
+      <input type="file" id="fileReviews" accept=".csv,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     </label>
-    <label>Return reasons CSV
+    <label>Return reasons CSV / XLSX
       <textarea id="inReturns" rows="6" spellcheck="false" placeholder="product_id,reason_id,reason_text,count,refund_total_usd,cluster_id"></textarea>
-      <input type="file" id="fileReturns" accept=".csv,text/csv">
+      <input type="file" id="fileReturns" accept=".csv,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     </label>
-    <label>Ad search terms CSV
+    <label>Ad search terms CSV / XLSX
       <textarea id="inTerms" rows="6" spellcheck="false" placeholder="product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id"></textarea>
-      <input type="file" id="fileTerms" accept=".csv,text/csv">
+      <input type="file" id="fileTerms" accept=".csv,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
     </label>
   </div>
   <div class="hero-actions">
