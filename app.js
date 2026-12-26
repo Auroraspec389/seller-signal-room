@@ -100,7 +100,7 @@ function render(product) {
   const zeroOrderSpend = product.terms.filter((x) => !(Number(x.orders) > 0))
     .reduce((s, x) => s + (Number(x.spend_usd) || 0), 0);
   const returnUnits = product.returns.reduce((s, x) => s + (Number(x.count) || 0), 0);
-  const refundNote = product.refundEstimated ? " · refunds estimated from unit/ASIN price"
+  const refundNote = product.refundEstimated ? ` · refunds estimated from ${product.refundSource || "unit price"}`
     : returnUnits && !totalRefunds ? " · refund amount not in this export, so refunds count as $0 — add a unit price below to estimate" : "";
   const adsLine = product.terms.length
     ? `Ads: ${money(adSpend)} spend · ${money(adSales)} sales · ${adOrders} orders` +
@@ -402,16 +402,27 @@ $("#runImport").addEventListener("click", () => {
     const m = line.match(/([A-Za-z0-9]{10})\s*[=,\t ]\s*([\d.]+)/);
     if (m) asinPrices[m[1].toUpperCase()] = Number(m[2]);
   }
-  let refundEstimated = false;
+  // Auto-estimate the unit price from the ads search-term report:
+  // average order value (sales / orders) is usually the target product's price.
+  const adSales = terms.reduce((s, x) => s + x.revenue_usd, 0);
+  const adOrders = terms.reduce((s, x) => s + x.orders, 0);
+  const autoPrice = adOrders > 0 ? adSales / adOrders : 0;
+  let refundEstimated = false, refundSource = "";
   for (const r of returns) {
     if (!r.refund_total_usd) {
-      const price = asinPrices[String(r.asin || "").toUpperCase()] || unitPrice;
-      if (price) { r.refund_total_usd = price * r.count; refundEstimated = true; }
+      const asinPrice = asinPrices[String(r.asin || "").toUpperCase()];
+      const price = asinPrice || unitPrice || autoPrice;
+      if (price) {
+        r.refund_total_usd = price * r.count;
+        refundEstimated = true;
+        refundSource = asinPrice ? "ASIN price list" : unitPrice ? "your unit price"
+          : `ads average order value ${money(autoPrice)} (sales ÷ orders)`;
+      }
     }
   }
   $("#importMsg").textContent = `Analyzed locally: ${reviews.length} reviews, ${returns.length} return rows, ${terms.length} search terms (aggregated). Nothing was uploaded.`;
   renderTabs("");
-  render({ name: "Your product", kind: "Imported data", reviews, returns, terms, refundEstimated });
+  render({ name: "Your product", kind: "Imported data", reviews, returns, terms, refundEstimated, refundSource });
 });
 
 $("#exportMd").addEventListener("click", () => {
