@@ -98,6 +98,81 @@ function card(c) {
   </article>`;
 }
 
+
+/* ---- Ad action plan: negative-keyword tiers + scale-up terms ----
+   Relevance = term shares a token with the product name/kind (or a taxonomy
+   keyword). Price = product price, else the modal single-order price implied
+   by the ads report. Thresholds are shown on the page so sellers can audit. */
+function adPlan(product) {
+  const terms = product.terms.map((x) => ({
+    term: String(x.term || ""), clicks: Number(x.clicks) || 0,
+    spend: Number(x.spend_usd) || 0, orders: Number(x.orders) || 0,
+    sales: Number(x.revenue_usd) || 0,
+  })).filter((x) => x.term && x.clicks > 0);
+  if (!terms.length) return "";
+  const totalSpend = terms.reduce((s, x) => s + x.spend, 0);
+  const totalSales = terms.reduce((s, x) => s + x.sales, 0);
+  const acctAcos = totalSales ? totalSpend / totalSales : 0;
+  const single = terms.filter((x) => x.orders === 1 && x.sales > 0);
+  let price = Number(product.price) || 0;
+  if (!price && single.length >= 5) {
+    const buckets = new Map();
+    for (const x of single) { const p = Math.round(x.sales * 100) / 100; buckets.set(p, (buckets.get(p) || 0) + 1); }
+    price = [...buckets.entries()].sort((a, b) => b[1] - a[1])[0][0];
+  }
+  if (!price) { const o = terms.reduce((s, x) => s + x.orders, 0); price = o ? totalSales / o : 20; }
+  const stop = new Set("the and for with your our this that from pack set of a an in on to".split(" "));
+  const prodTokens = new Set(`${product.name || ""} ${product.kind || ""} ${product.returns.map((r) => r.product_name || "").join(" ")}`
+    .toLowerCase().match(/[a-z][a-z0-9]{2,}/g)?.filter((w) => !stop.has(w)) || []);
+  const taxWords = new Set(DATA.taxonomy.flatMap((c) => String(c.keywords || "").split(";")
+    .flatMap((k) => k.trim().toLowerCase().split(/\s+/))).filter((w) => w.length >= 4));
+  for (const x of terms) {
+    const words = x.term.toLowerCase().match(/[a-z][a-z0-9]{2,}/g) || [];
+    x.relevant = words.some((w) => prodTokens.has(w) || taxWords.has(w));
+    x.acos = x.sales ? x.spend / x.sales : Infinity;
+    x.share = totalSpend ? x.spend / totalSpend : 0;
+    x.cvr = x.clicks ? x.orders / x.clicks : 0;
+  }
+  const bySpend = (a, b) => b.spend - a.spend;
+  const tierA = terms.filter((x) => !x.relevant && !x.orders && x.spend > 0.5 * price).sort(bySpend);
+  const tierB1 = terms.filter((x) => !x.relevant && x.orders > 0 && x.spend > 0.25 * price).sort(bySpend);
+  const tierB2 = terms.filter((x) => x.relevant && !x.orders && x.clicks >= 10 && x.spend >= price).sort(bySpend);
+  const tierC = terms.filter((x) => x.relevant && x.orders > 0 && x.spend >= 0.5 * price &&
+    x.acos > Math.max(0.4, 1.5 * acctAcos)).sort(bySpend);
+  const scale = terms.filter((x) => x.relevant && x.orders >= 1 && x.acos <= Math.min(0.3, acctAcos || 0.3))
+    .sort((a, b) => b.orders - a.orders || b.sales - a.sales).slice(0, 8);
+  const row = (x, tier, action) => `<tr><td class="tier-${tier.toLowerCase()}">${tier}</td>
+    <td>${esc(x.term)}</td><td>${money(x.spend)} (${(100 * x.share).toFixed(1)}%)</td>
+    <td>${x.clicks}</td><td>${x.orders}</td>
+    <td>${x.sales ? (100 * x.acos).toFixed(0) + "%" : "—"}</td><td>${action}</td></tr>`;
+  const negList = [...tierA, ...tierB2].map((x) => x.term).join("\n");
+  const savedA = tierA.reduce((s, x) => s + x.spend, 0);
+  return `<h2>Ad action plan</h2>
+  <p class="section-note">Negative-keyword tiers use your product price (${money(price)}) as the yardstick:
+  a term that burns more than half a unit's price with nothing back is urgent. Relevance = the term
+  shares wording with your product name or a known problem keyword. Account ACOS here: ${acctAcos ? (100 * acctAcos).toFixed(1) + "%" : "—"}.</p>
+  <table class="plan-table"><tr><th>Tier</th><th>Search term</th><th>Spend (share)</th><th>Clicks</th><th>Orders</th><th>ACOS</th><th>Action</th></tr>
+  ${tierA.slice(0, 10).map((x) => row(x, "A", "Negative exact — now. Irrelevant, zero sales, spend &gt; 50% of price.")).join("")}
+  ${tierB1.slice(0, 6).map((x) => row(x, "B", "Optimize/watch. Irrelevant but converting — cap bids; negative phrase if ACOS climbs above account average.")).join("")}
+  ${tierB2.slice(0, 6).map((x) => row(x, "B", "Negative exact. Relevant but zero conversion after heavy spend — check listing match first.")).join("")}
+  ${tierC.slice(0, 6).map((x) => row(x, "C", "Consider negative exact or bid −30–50%. Relevant, converting, but ACOS far above account.")).join("")}
+  ${!tierA.length && !tierB1.length && !tierB2.length && !tierC.length ? `<tr><td colspan="7">No term crosses the negative thresholds in this data. Good hygiene.</td></tr>` : ""}
+  </table>
+  ${negList ? `<button class="btn small" id="copyNeg">Copy Tier A+B negative-exact list (${tierA.length + tierB2.length} terms)</button>
+  <span class="fineprint"> Tier A alone frees ${money(savedA)} of spend in this period.</span>` : ""}
+  <h3>Scale up: proven terms to fund</h3>
+  <p class="section-note">Relevant terms converting at or below ${Math.min(30, Math.round(100 * (acctAcos || 0.3)))}% ACOS.
+  Harvest them into an exact-match campaign, shift the freed Tier A budget here (+20–30% daily budget),
+  raise bids 10–15% only if impression share is capped, and mirror their wording in your title,
+  bullets, and Sponsored Brands headline.</p>
+  <table class="plan-table"><tr><th>Search term</th><th>Orders</th><th>CVR</th><th>ACOS</th><th>Spend</th><th>Next move</th></tr>
+  ${scale.map((x) => `<tr><td>${esc(x.term)}</td><td>${x.orders}</td><td>${(100 * x.cvr).toFixed(1)}%</td>
+    <td>${(100 * x.acos).toFixed(0)}%</td><td>${money(x.spend)}</td>
+    <td>Exact-match harvest + budget up</td></tr>`).join("") ||
+    `<tr><td colspan="6">No term yet converts efficiently enough to scale. Fix the board first, then re-check.</td></tr>`}
+  </table>`;
+}
+
 function render(product) {
   const board = analyze(product);
   current = { ...product, board };
@@ -187,6 +262,15 @@ function render(product) {
     </div>`;
   }
 
+  $("#adPlan").innerHTML = adPlan(product);
+  const copyBtn = $("#copyNeg");
+  if (copyBtn) copyBtn.addEventListener("click", async () => {
+    const rows = [...document.querySelectorAll("#adPlan .plan-table tr")].slice(1)
+      .filter((tr) => /^[AB]$/.test(tr.cells[0]?.textContent.trim()) && /Negative exact/.test(tr.cells[6]?.textContent))
+      .map((tr) => tr.cells[1].textContent.trim());
+    try { await navigator.clipboard.writeText(rows.join("\n")); copyBtn.textContent = `Copied ${rows.length} terms`; }
+    catch { copyBtn.textContent = "Copy failed — select the terms manually"; }
+  });
   $("#sprintList").innerHTML = sprintPlan(board).map((p) =>
     `<li><span class="day"></span><div>${esc(p.action)}<small>${esc(p.cluster.label)} · impact ${p.cluster.score.toFixed(1)} · ${p.cluster.reviews.length} reviews · ${p.cluster.returnCount} returns (${money(p.cluster.refunds)}) · ${p.cluster.problemClicks} problem clicks</small></div></li>`).join("");
   $("#board").scrollIntoView({ behavior: "smooth", block: "start" });
@@ -299,6 +383,7 @@ const ALIASES = {
   intent: ["intent","意图"],
   note: ["note","buyer note","buyer comment","customer-comments","customer comments","买家退货备注","买家备注","备注"],
   asin: ["asin","ASIN"],
+  product_name: ["product_name","product name","商品名称","产品名称","品名","title"],
 };
 const normKey = (k) => String(k).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
 function pickKey(row, field) {

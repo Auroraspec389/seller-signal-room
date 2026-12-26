@@ -77,3 +77,8 @@ input[type=number]{width:100%;margin-top:8px;background:var(--panel);color:var(-
 .method code{color:var(--accent);font-size:1rem;word-break:break-word}
 footer{border-top:1px solid var(--line);color:var(--muted);padding:28px;text-align:center;font-size:.9rem}
 @media (max-width:640px){.hero{padding-top:44px}.topbar nav{display:none}}
+
+.plan-table{border-collapse:collapse;width:100%;margin:8px 0 16px;font-size:.92rem}
+.plan-table td,.plan-table th{border:1px solid var(--border);padding:6px 10px;text-align:left}
+.plan-table th{color:var(--muted);font-weight:600}
+.tier-a{color:#ff8a7a;font-weight:700}.tier-b{color:#ffd479;font-weight:700}.tier-c{color:var(--muted);font-weight:700}
