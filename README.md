@@ -61,3 +61,13 @@ Installation proof: [docs/agent-toolkit-proof.txt](docs/agent-toolkit-proof.txt)
 
 Work in progress for the competition (submission target 2027-01-13).
 Project brief: [docs/PROJECT_BRIEF.md](docs/PROJECT_BRIEF.md)
+
+## Tests
+
+```bash
+node --test tests/core.test.mjs
+```
+
+7 tests cover sample-store shape, scoring, FBA responsibility banding,
+CSV parsing, Chinese/Spanish header mapping, keyword clustering, and
+ad negative-tier/scale-up logic. No dependencies.
