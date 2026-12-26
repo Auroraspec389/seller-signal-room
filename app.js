@@ -554,6 +554,7 @@ for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns",
   $(fileId).addEventListener("change", async (e) => {
     const f = e.target.files[0];
     if (!f) return;
+    $("#importMsg").textContent = `Parsing ${f.name} locally...`;
     try {
       if (/\.xlsx$|\.xlsm$|\.ods$/i.test(f.name)) {
         $(areaId).value = await parseXlsxToCsv(await f.arrayBuffer());
@@ -572,7 +573,23 @@ for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns",
   });
 }
 
-$("#runImport").addEventListener("click", () => {
+$("#runImport").addEventListener("click", async () => {
+  $("#importMsg").textContent = "Analyzing locally...";
+  // If a file was chosen but its box is still empty (parse raced the click),
+  // read the file now instead of analyzing nothing.
+  for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns", "#inReturns"], ["#fileTerms", "#inTerms"]]) {
+    const f = $(fileId).files[0];
+    if (f && !$(areaId).value.trim()) {
+      try {
+        $(areaId).value = /\.xlsx$|\.xlsm$|\.ods$/i.test(f.name)
+          ? await parseXlsxToCsv(await f.arrayBuffer()) : await f.text();
+      } catch (err) {
+        $("#importMsg").textContent = `Could not read ${f.name} (${err.message}). Try saving it as CSV (UTF-8) in Excel and upload that instead.`;
+        $("#importMsg").scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+    }
+  }
   const raw = [$("#inReviews").value, $("#inReturns").value, $("#inTerms").value];
   if (raw.some((x) => x.trim() && looksBinary(x))) {
     $("#importMsg").textContent = "One box contains binary data (an .xlsx read as text). Please re-upload the .xlsx file with the file picker, or paste CSV text instead.";
@@ -584,6 +601,7 @@ $("#runImport").addEventListener("click", () => {
   const rawTerms = normalize("terms", parsed[2]);
   const terms = aggregateTerms(rawTerms);
   if (!reviews.length && !returns.length && !terms.length) {
+    $("#importMsg").scrollIntoView({ behavior: "smooth", block: "center" });
     $("#importMsg").textContent = "No usable rows found. Check the header row (e.g. rating/title/body, reason/count/refund, search term/clicks/spend/orders) — or click Fill with sample CSVs to test.";
     return;
   }
