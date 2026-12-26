@@ -21,26 +21,32 @@ VO: "Every score shows its arithmetic — no black box. And because most sellers
 platform fulfillment, delivery and packaging issues are marked claim, don't fix:
 that is the platform's logistics, not your listing."
 
-[0:55-1:20] Scroll: Amplify lane, then 7-day sprint.
-VO: "What buyers already love gets its own Amplify lane — the experience words they
-repeat, ready for your listing and ads. Below, the board becomes a 7-day sprint,
-each task carrying its evidence."
+[0:55-1:15] Scroll: Amplify lane, then Ad action plan tables.
+VO: "What buyers already love gets its own Amplify lane. Then the Ad action plan
+turns search terms into moves you can execute today: urgent negative-exact tiers
+for irrelevant terms burning budget, watch-and-cap for irrelevant terms that still
+convert, and a scale-up table of proven terms to fund with the freed spend."
 
-[1:20-1:50] Import section: upload sample CSV/XLSX, analyze, board rebuilds.
+[1:15-1:35] Drag weight sliders; sprint check-off; save snapshot.
+VO: "Disagree with the ranking? Drag the frequency and money weights and watch the
+board re-rank live. The 7-day sprint checks off as you work, and a weekly snapshot
+shows whether last week's fix actually moved the score."
+
+[1:35-2:05] Import section: upload sample CSV/XLSX, analyze, board rebuilds.
 VO: "With your own exports — CSV, XLSX, even the tab-delimited TXT return report,
-headers in eight languages — everything is parsed locally in your browser.
+headers in eight languages, UI in fourteen — everything is parsed locally in your browser.
 Nothing is uploaded. Ad spend only counts as waste when a problem term burns
 clicks with zero orders, and missing refund amounts are estimated from the price
 your own data implies."
 
-[1:50-2:10] Export PDF/PNG; method section.
+[2:05-2:25] Export PDF/PNG; method section.
 VO: "Export a PDF or PNG report for your team, or CSV for your own analysis.
 Deterministic, auditable, and free to run on AWS Amplify."
 
-[2:10-2:20] Landing hero.
+[2:25-2:35] Landing hero.
 VO: "Reviews, returns, ads — one prioritized board. Seller Signal Room."
 
 ## Shot list
 1. Hero (static 2s) 2. Sample board + Fix now zoom 3. Score expansion + FBA toggle
-4. Amplify lane + sprint scroll 5. Import upload + analyze 6. Export downloads
-7. Hero close. Record at 1080p, cursor highlights, subtitles burned in.
+4. Amplify lane + ad plan tables 5. Sliders + sprint check-off + snapshot 6. Import upload + analyze 7. Export downloads
+8. Hero close. Record at 1080p, cursor highlights, subtitles burned in.
