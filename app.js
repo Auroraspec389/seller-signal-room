@@ -551,6 +551,7 @@ function parseSpreadsheetMlToCsv(text) {
 }
 
 for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns", "#inReturns"], ["#fileTerms", "#inTerms"]]) {
+  $(fileId).addEventListener("click", (e) => { e.target.value = ""; });
   $(fileId).addEventListener("change", async (e) => {
     const f = e.target.files[0];
     if (!f) return;
