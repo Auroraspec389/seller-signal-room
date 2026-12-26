@@ -365,7 +365,8 @@ $("#runImport").addEventListener("click", () => {
   }
   const reviews = normalize("reviews", parseCsv(raw[0]));
   const returns = normalize("returns", parseCsv(raw[1]));
-  const terms = aggregateTerms(normalize("terms", parseCsv(raw[2])));
+  const rawTerms = normalize("terms", parseCsv(raw[2]));
+  const terms = aggregateTerms(rawTerms);
   if (!reviews.length && !returns.length && !terms.length) {
     $("#importMsg").textContent = "No usable rows found. Check the header row (e.g. rating/title/body, reason/count/refund, search term/clicks/spend/orders) — or click Fill with sample CSVs to test.";
     return;
@@ -402,11 +403,27 @@ $("#runImport").addEventListener("click", () => {
     const m = line.match(/([A-Za-z0-9]{10})\s*[=,\t ]\s*([\d.]+)/);
     if (m) asinPrices[m[1].toUpperCase()] = Number(m[2]);
   }
-  // Auto-estimate the unit price from the ads search-term report:
-  // average order value (sales / orders) is usually the target product's price.
-  const adSales = terms.reduce((s, x) => s + x.revenue_usd, 0);
-  const adOrders = terms.reduce((s, x) => s + x.orders, 0);
-  const autoPrice = adOrders > 0 ? adSales / adOrders : 0;
+  // Auto-estimate the unit price from the ads search-term report.
+  // Average order value is inflated by multi-unit orders, so use the most
+  // common revenue among single-order rows: that is the everyday selling
+  // price most buyers actually paid. Fall back to AOV if there are none.
+  const single = rawTerms.filter((x) => x.orders === 1 && x.revenue_usd > 0);
+  let autoPrice = 0, autoNote = "";
+  if (single.length >= 20) {
+    const buckets = new Map();
+    for (const x of single) {
+      const p = Math.round(x.revenue_usd * 100) / 100;
+      buckets.set(p, (buckets.get(p) || 0) + 1);
+    }
+    const [price, hits] = [...buckets.entries()].sort((a, b) => b[1] - a[1])[0];
+    autoPrice = price;
+    autoNote = `most common single-order price ${money(price)} (${hits} of ${single.length} single orders)`;
+  } else {
+    const adSales = terms.reduce((s, x) => s + x.revenue_usd, 0);
+    const adOrders = terms.reduce((s, x) => s + x.orders, 0);
+    autoPrice = adOrders > 0 ? adSales / adOrders : 0;
+    autoNote = `ads average order value ${money(autoPrice)} (sales ÷ orders)`;
+  }
   let refundEstimated = false, refundSource = "";
   for (const r of returns) {
     if (!r.refund_total_usd) {
@@ -416,7 +433,7 @@ $("#runImport").addEventListener("click", () => {
         r.refund_total_usd = price * r.count;
         refundEstimated = true;
         refundSource = asinPrice ? "ASIN price list" : unitPrice ? "your unit price"
-          : `ads average order value ${money(autoPrice)} (sales ÷ orders)`;
+          : autoNote;
       }
     }
   }
