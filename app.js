@@ -154,6 +154,9 @@ function renderTabs(activeId) {
 
 /* CSV parsing (quoted fields, commas, newlines) */
 function parseCsv(text) {
+  const firstLine = text.slice(0, text.indexOf("\n") + 1 || text.length);
+  const delim = ["\t", ";", ","].sort((a, b) =>
+    firstLine.split(b).length - firstLine.split(a).length)[0];
   const rows = []; let row = [], field = "", quoted = false;
   for (let i = 0; i < text.length; i++) {
     const ch = text[i], next = text[i + 1];
@@ -162,7 +165,7 @@ function parseCsv(text) {
       else if (ch === '"') quoted = false;
       else field += ch;
     } else if (ch === '"') quoted = true;
-    else if (ch === ",") { row.push(field); field = ""; }
+    else if (ch === delim) { row.push(field); field = ""; }
     else if (ch === "\n" || ch === "\r") {
       if (ch === "\r" && next === "\n") i++;
       row.push(field); field = "";
@@ -232,45 +235,71 @@ $("#trySample").addEventListener("click", () => {
 
 /* --- Import: CSV paste/upload + XLSX upload, all parsed locally --- */
 const ALIASES = {
-  rating: ["rating","star","stars","star rating","review rating","评分","星级","星级评分"],
-  title: ["title","review title","headline","标题","评论标题"],
-  body: ["body","review","review text","review body","content","comment","评论","评论内容","内容","评价"],
-  reason_text: ["reason_text","reason","return reason","return reasons","reason text","退货原因","原因","退款原因"],
-  count: ["count","quantity","qty","units","return count","数量","退货数量","件数"],
-  refund_total_usd: ["refund_total_usd","refund","refund amount","refund total","refunds","退款","退款金额","退款总额"],
-  term: ["term","search term","customer search term","keyword","query","搜索词","客户搜索词","关键词"],
-  clicks: ["clicks","click","点击","点击量","点击次数"],
-  spend_usd: ["spend_usd","spend","cost","ad spend","花费","支出","广告花费","费用"],
-  orders: ["orders","order","purchases","conversions","7天总订单数","总订单数","订单","订单量","购买量","转化"],
-  revenue_usd: ["revenue_usd","revenue","sales","7天总销售额","总销售额","销售额","收入"],
+  rating: ["valoración", "calificación", "bewertung", "sterne", "note", "valutazione", "avaliação", "評価", "星","rating","star","stars","star rating","review rating","评分","星级","星级评分"],
+  title: ["título", "titel", "titre", "titolo", "タイトル","title","review title","headline","标题","评论标题"],
+  body: ["contenido de la reseña", "reseña", "contenido", "rezension", "bewertungstext", "contenu", "avis", "recensione", "conteúdo", "レビュー内容", "本文","body","review","review text","review body","content","comment","评论","评论内容","内容","评价"],
+  reason_text: ["motivo de devolución", "motivo", "rückgabegrund", "grund", "motif de retour", "motivo del reso", "motivo da devolução", "返品理由","reason_text","reason","return reason","return reasons","reason text","退货原因","原因","退款原因"],
+  count: ["cantidad", "menge", "quantité", "quantità", "quantidade", "個数","count","quantity","qty","units","return count","数量","退货数量","件数"],
+  refund_total_usd: ["reembolso", "importe del reembolso", "erstattung", "remboursement", "rimborso", "返金額","refund_total_usd","refund","refund amount","refund total","refunds","退款","退款金额","退款总额"],
+  term: ["término de búsqueda", "término", "suchbegriff", "terme de recherche", "termine di ricerca", "termo de pesquisa", "検索語句", "検索キーワード","term","search term","customer search term","keyword","query","搜索词","客户搜索词","关键词"],
+  clicks: ["clics", "klicks", "clic", "cliques", "クリック数","clicks","click","点击","点击量","点击次数"],
+  spend_usd: ["gasto", "kosten", "dépenses", "spesa", "gastos", "費用", "広告費","spend_usd","spend","cost","ad spend","花费","支出","广告花费","费用"],
+  orders: ["pedidos", "bestellungen", "commandes", "ordini", "注文数","orders","order","purchases","conversions","7天总订单数","总订单数","订单","订单量","购买量","转化"],
+  revenue_usd: ["ventas", "umsatz", "ventes", "vendite", "vendas", "売上","revenue_usd","revenue","sales","7天总销售额","总销售额","销售额","收入"],
   cluster_id: ["cluster_id","cluster","分类"],
   intent: ["intent","意图"],
   note: ["note","buyer note","buyer comment","customer-comments","customer comments","买家退货备注","买家备注","备注"],
   asin: ["asin","ASIN"],
 };
-const normKey = (k) => String(k).toLowerCase().replace(/[^\p{L}\p{N}]/gu, "");
+const normKey = (k) => String(k).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]/gu, "");
 function pick(row, field) {
   const wanted = ALIASES[field].map(normKey);
   for (const [k, v] of Object.entries(row)) if (wanted.includes(normKey(k)) && String(v).trim() !== "") return v;
   return "";
 }
-const num = (v) => Number(String(v ?? "").replace(/[$€¥,%\s]/g, "")) || 0;
+const num = (v) => {
+  let s = String(v ?? "").replace(/[$€¥%\s]/g, "");
+  if (/^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(s)) s = s.replace(/\./g, "").replace(",", ".");
+  else if (/^-?\d+,\d+$/.test(s)) s = s.replace(",", ".");
+  return Number(s.replace(/,/g, "")) || 0;
+};
 const looksBinary = (text) => text.startsWith("PK") || (text.match(/�/g) || []).length > 20;
 
+/* Fallback for headers in a language we do not know: guess columns by content
+   (longest text = review body, 1-5 numeric = rating, integer = count...). */
+function guessColumns(rows) {
+  if (!rows.length) return {};
+  const keys = Object.keys(rows[0]);
+  const stats = keys.map((k) => {
+    const vals = rows.map((r) => String(r[k] ?? "")).filter((v) => v.trim());
+    const nums = vals.map(num);
+    return { k, avgLen: vals.reduce((s, v) => s + v.length, 0) / (vals.length || 1),
+      numRatio: vals.length ? nums.filter((n, i) => vals[i] !== "" && !Number.isNaN(Number(vals[i].replace(/[$€¥,%\s]/g, "")))).length / vals.length : 0,
+      inRange15: vals.length ? nums.filter((n) => n >= 1 && n <= 5).length / vals.length : 0 };
+  });
+  const textCols = stats.filter((s) => s.numRatio < 0.5).sort((a, b) => b.avgLen - a.avgLen);
+  const ratingCol = stats.filter((s) => s.numRatio > 0.8 && s.inRange15 > 0.8)[0];
+  const intCol = stats.filter((s) => s.numRatio > 0.8 && s !== ratingCol)[0];
+  return { body: textCols[0]?.k, title: textCols[1]?.k, text: textCols[0]?.k,
+    rating: ratingCol?.k, count: intCol?.k };
+}
+
 function normalize(kind, rows) {
+  const guess = guessColumns(rows);
   const out = [];
   for (const r of rows) {
     if (kind === "reviews") {
-      const title = pick(r, "title"), body = pick(r, "body");
+      const title = pick(r, "title") || r[guess.title] || "";
+      const body = pick(r, "body") || r[guess.body] || "";
       if (!title && !body) continue;
-      out.push({ title, body, rating: num(pick(r, "rating")), cluster_id: pick(r, "cluster_id") });
+      out.push({ title, body, rating: num(pick(r, "rating") || r[guess.rating]), cluster_id: pick(r, "cluster_id") });
     } else if (kind === "returns") {
-      const reason = [pick(r, "reason_text"), pick(r, "note")].filter(Boolean).join(" — ");
+      const reason = [pick(r, "reason_text") || r[guess.text] || "", pick(r, "note")].filter(Boolean).join(" — ");
       if (!reason) continue;
       out.push({ reason_text: reason, asin: pick(r, "asin"), count: num(pick(r, "count")) || 1,
         refund_total_usd: num(pick(r, "refund_total_usd")), cluster_id: pick(r, "cluster_id") });
     } else {
-      const term = pick(r, "term");
+      const term = pick(r, "term") || r[guess.text] || "";
       if (!term) continue;
       out.push({ term, clicks: num(pick(r, "clicks")), spend_usd: num(pick(r, "spend_usd")),
         orders: num(pick(r, "orders")), revenue_usd: num(pick(r, "revenue_usd")),
@@ -331,6 +360,21 @@ async function parseXlsxToCsv(buf) {
   const sharedDoc = await xml("xl/sharedStrings.xml");
   const shared = sharedDoc ? [...sharedDoc.getElementsByTagName("si")].map((si) =>
     [...si.getElementsByTagName("t")].map((t) => t.textContent).join("")) : [];
+  if (entries["content.xml"]) { // ODS (OpenDocument spreadsheet)
+    const doc = await xml("content.xml");
+    const byLocal = (root, name) => [...root.getElementsByTagName("*")].filter((e) => e.localName === name);
+    const table = byLocal(doc, "table")[0];
+    const rows = byLocal(table, "table-row").map((rowEl) => {
+      const cells = [];
+      for (const c of byLocal(rowEl, "table-cell")) {
+        const text = byLocal(c, "p").map((p) => p.textContent).join(" ");
+        const repeat = Math.min(Number(c.getAttribute("table:number-columns-repeated")) || 1, 50);
+        for (let i = 0; i < repeat; i++) cells.push(text);
+      }
+      return cells;
+    });
+    return rowsToCsv(rows);
+  }
   const sheetName = entries["xl/worksheets/sheet1.xml"] ? "xl/worksheets/sheet1.xml"
     : Object.keys(entries).find((k) => k.startsWith("xl/worksheets/") && k.endsWith(".xml"));
   const sheet = await xml(sheetName);
@@ -348,10 +392,24 @@ async function parseXlsxToCsv(buf) {
     }
     rows.push(cells.map((x) => x ?? ""));
   }
+  return rowsToCsv(rows);
+}
+
+function rowsToCsv(rows) {
   const headerAt = rows.findIndex((r) => r.filter((x) => String(x).trim()).length >= 2);
   const table = rows.slice(Math.max(headerAt, 0)).filter((r) => r.some((x) => String(x).trim()));
   const q = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
   return table.map((r) => r.map(q).join(",")).join("\n");
+}
+
+/* SpreadsheetML (.xml saved by Excel) */
+function parseSpreadsheetMlToCsv(text) {
+  const doc = new DOMParser().parseFromString(text, "application/xml");
+  const byLocal = (root, name) => [...root.getElementsByTagName("*")].filter((e) => e.localName === name);
+  const rows = byLocal(doc, "Row").map((rowEl) =>
+    byLocal(rowEl, "Cell").map((c) => byLocal(c, "Data")[0]?.textContent ?? ""));
+  if (!rows.length) throw new Error("no rows in XML");
+  return rowsToCsv(rows);
 }
 
 for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns", "#inReturns"], ["#fileTerms", "#inTerms"]]) {
@@ -359,11 +417,14 @@ for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns",
     const f = e.target.files[0];
     if (!f) return;
     try {
-      if (/\.xlsx$|\.xlsm$/i.test(f.name)) {
+      if (/\.xlsx$|\.xlsm$|\.ods$/i.test(f.name)) {
         $(areaId).value = await parseXlsxToCsv(await f.arrayBuffer());
         $("#importMsg").textContent = `${f.name} parsed locally into the box above. Repeat for the other files, then click Analyze my signals.`;
       } else if (/\.xls$/i.test(f.name)) {
-        $("#importMsg").textContent = `${f.name} is the old .xls format. Please save it as .xlsx or CSV (UTF-8) in Excel and upload again.`;
+        $("#importMsg").textContent = `${f.name} is the old binary .xls format, which browsers cannot read locally. Please save it as .xlsx or CSV (UTF-8) in Excel and upload again.`;
+      } else if (/\.xml$/i.test(f.name)) {
+        $(areaId).value = parseSpreadsheetMlToCsv(await f.text());
+        $("#importMsg").textContent = `${f.name} parsed locally into the box above.`;
       } else {
         $(areaId).value = await f.text();
       }

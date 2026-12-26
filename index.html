@@ -6,7 +6,7 @@
 <title>Seller Signal Room — Reviews, Returns, Ads. One Prioritized Board.</title>
 <meta name="description" content="Join marketplace reviews, return reasons, and ad search terms into a prioritized 7-day operations sprint. Deterministic scoring, local-first, $0 to run.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23ffb454'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%230b1020'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 <header class="topbar">
@@ -65,20 +65,20 @@
 
 <section id="import" class="import">
   <h2>Bring your own signals</h2>
-  <p class="section-note">Paste CSVs or upload CSV / XLSX files (parsed locally, no library, nothing uploaded). Reviews without a <code>cluster_id</code> column are
+  <p class="section-note">Paste or upload CSV, XLSX, TXT/TSV (Amazon report), ODS or SpreadsheetML files — parsed locally, no library, nothing uploaded. Headers may be in any order and in English, Chinese, Spanish, German, French, Italian, Portuguese or Japanese. Reviews without a <code>cluster_id</code> column are
   clustered by the published keyword taxonomy. Everything runs locally.</p>
   <div class="import-grid">
-    <label>Reviews CSV / XLSX
+    <label>Reviews file
       <textarea id="inReviews" rows="6" spellcheck="false" placeholder="product_id,review_id,date,rating,title,body,cluster_id"></textarea>
-      <input type="file" id="fileReviews" accept=".csv,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <input type="file" id="fileReviews" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain">
     </label>
-    <label>Return reasons CSV / XLSX
+    <label>Return reasons file
       <textarea id="inReturns" rows="6" spellcheck="false" placeholder="product_id,reason_id,reason_text,count,refund_total_usd,cluster_id"></textarea>
-      <input type="file" id="fileReturns" accept=".csv,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <input type="file" id="fileReturns" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain">
     </label>
-    <label>Ad search terms CSV / XLSX
+    <label>Ad search terms file
       <textarea id="inTerms" rows="6" spellcheck="false" placeholder="product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id"></textarea>
-      <input type="file" id="fileTerms" accept=".csv,.xlsx,.xlsm,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet">
+      <input type="file" id="fileTerms" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain">
     </label>
   </div>
   <div class="import-grid">
@@ -117,7 +117,7 @@
   Runs at $0/month on Amplify Basic · Sample data fictional</p>
 </footer>
 
-<script src="data.js?v=9"></script>
-<script src="app.js?v=9"></script>
+<script src="data.js?v=10"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>
