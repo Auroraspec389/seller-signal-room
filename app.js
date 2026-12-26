@@ -8,7 +8,8 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
   ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
 const TAX = Object.fromEntries(window.SAMPLE_DATA.taxonomy.map((t) => [t.cluster_id, t]));
-let current = null; // {name, kind, reviews, returns, terms, board}
+let current = null;
+let fulfillmentMode = "fba"; // {name, kind, reviews, returns, terms, board}
 
 function analyze(product) {
   const clusters = {};
@@ -40,24 +41,33 @@ function analyze(product) {
     const freq = c.reviews.length + c.returnCount + c.problemClicks / 20;
     const exposure = c.refunds + c.wastedSpend;
     const score = freq * severity + exposure / 25;
-    const band = c.id === "CL10" ? "amplify" : score >= 100 ? "fix" : score >= 40 ? "week" : "monitor";
-    return { ...c, label: tax.label, description: tax.description, severity, freq, exposure, score, band,
+    const fbaResponsible = fulfillmentMode === "fba" && (c.id === "CL03" || c.id === "CL08");
+    const band = c.id === "CL10" ? "amplify" : fbaResponsible ? "monitor"
+      : score >= 100 ? "fix" : score >= 40 ? "week" : "monitor";
+    return { ...c, label: tax.label, description: tax.description, severity, freq, exposure, score, band, fbaResponsible,
              actions: [tax.action_1, tax.action_2, tax.action_3] };
   }).filter((c) => c.band === "amplify" || c.score > 0).sort((a, b) => b.score - a.score);
   return board;
 }
 
 function sprintPlan(board) {
+  const ranked = board.filter((c) => (c.band === "fix" || c.band === "week") && !c.fbaResponsible);
+  const pool = ranked.length ? ranked : board.filter((c) => c.band === "monitor" && !c.fbaResponsible).slice(0, 2);
   const plan = [];
-  const ranked = board.filter((c) => c.band === "fix" || c.band === "week");
-  const pool = ranked.length ? ranked : board.filter((c) => c.band === "monitor").slice(0, 2);
-  let day = 1;
-  for (const c of pool) {
-    for (const action of c.actions) {
-      if (day > 7) break;
-      plan.push({ day: day++, action, cluster: c });
+  // Round-robin: start every top workstream in week one instead of
+  // finishing one cluster before touching the next.
+  for (let i = 0; i < 3 && plan.length < 7; i++) {
+    for (const c of pool) {
+      if (plan.length >= 7) break;
+      if (c.actions[i]) plan.push({ day: plan.length + 1, action: c.actions[i], cluster: c });
     }
-    if (day > 7) break;
+  }
+  const fba = board.filter((c) => c.fbaResponsible && c.returnCount > 0);
+  if (fba.length && plan.length < 7) {
+    const units = fba.reduce((s, c) => s + c.returnCount, 0);
+    plan.push({ day: plan.length + 1,
+      action: `File FBA reimbursement claims for the ${units} delivery/packaging-damage returns (Amazon logistics, not a listing fix) and log case IDs`,
+      cluster: fba[0] });
   }
   while (plan.length < 7 && pool.length) {
     plan.push({ day: plan.length + 1, action: "Re-measure: pull fresh reviews, returns, and search terms; re-run the board and compare scores.", cluster: pool[0] });
@@ -74,6 +84,7 @@ function card(c) {
       <span class="chip"><b>${c.returnCount}</b> returns · ${money(c.refunds)}</span>
       <span class="chip"><b>${c.problemClicks}</b> problem clicks</span>
       <span class="chip">zero-order problem spend <b>${money(c.wastedSpend)}</b></span>
+      ${c.fbaResponsible ? `<span class="chip fba">FBA · Amazon logistics — claim, don't fix</span>` : ""}
     </div>
     ${worst ? `<p class="quote">“${esc(worst.title)}” — ${esc(worst.body)}</p>` : ""}
     <details><summary>Why this score?</summary>
@@ -128,7 +139,7 @@ function render(product) {
     <ul>${amp.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul></div>` : "";
 
   $("#sprintList").innerHTML = sprintPlan(board).map((p) =>
-    `<li><span class="day"></span><div>${esc(p.action)}<small>${esc(p.cluster.label)} · impact ${p.cluster.score.toFixed(1)}</small></div></li>`).join("");
+    `<li><span class="day"></span><div>${esc(p.action)}<small>${esc(p.cluster.label)} · impact ${p.cluster.score.toFixed(1)} · ${p.cluster.reviews.length} reviews · ${p.cluster.returnCount} returns (${money(p.cluster.refunds)}) · ${p.cluster.problemClicks} problem clicks</small></div></li>`).join("");
   $("#board").scrollIntoView({ behavior: "smooth", block: "start" });
 }
 
@@ -207,6 +218,11 @@ function download(name, content, type) {
   a.download = name; a.click();
   URL.revokeObjectURL(a.href);
 }
+
+$("#fulfillment").addEventListener("change", (e) => {
+  fulfillmentMode = e.target.value;
+  if (current) render(current);
+});
 
 $("#trySample").addEventListener("click", () => {
   const first = window.SAMPLE_DATA.products[0];
@@ -453,10 +469,76 @@ $("#exportMd").addEventListener("click", () => {
 
 $("#exportCsv").addEventListener("click", () => {
   if (!current) return;
-  const head = "cluster_id,label,band,impact_score,reviews,returns,refunds_usd,problem_clicks,wasted_spend_usd";
-  const rows = current.board.map((c) => [c.id, `"${c.label}"`, c.band, c.score.toFixed(2),
-    c.reviews.length, c.returnCount, c.refunds.toFixed(2), c.problemClicks, c.wastedSpend.toFixed(2)].join(","));
-  download("seller-signal-room-board.csv", [head, ...rows].join("\n"), "text/csv");
+  const totalReturns = current.board.reduce((s, c) => s + c.returnCount, 0) || 1;
+  const head = "rank,cluster_id,label,band,responsibility,impact_score,reviews,returns,return_share_pct,refunds_usd,problem_clicks,zero_order_problem_spend_usd,first_action";
+  const q = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  const rows = current.board.map((c, i) => [i + 1, c.id, q(c.label), c.band,
+    c.fbaResponsible ? "Amazon logistics (FBA)" : "Seller", c.score.toFixed(2),
+    c.reviews.length, c.returnCount, (100 * c.returnCount / totalReturns).toFixed(1),
+    c.refunds.toFixed(2), c.problemClicks, c.wastedSpend.toFixed(2), q(c.actions[0])].join(","));
+  download("seller-signal-room-board.csv", "\ufeff" + [head, ...rows].join("\n"), "text/csv;charset=utf-8");
+});
+
+/* PDF report: print-ready window (Save as PDF), no library needed */
+$("#exportPdf").addEventListener("click", () => {
+  if (!current) return;
+  const plan = sprintPlan(current.board);
+  const rows = current.board.map((c) => `<tr><td>${esc(c.label)}</td><td>${c.band}${c.fbaResponsible ? " (FBA)" : ""}</td>
+    <td>${c.score.toFixed(1)}</td><td>${c.reviews.length}</td><td>${c.returnCount}</td>
+    <td>${money(c.refunds)}</td><td>${c.problemClicks}</td><td>${money(c.wastedSpend)}</td></tr>`).join("");
+  const days = plan.map((p) => `<li><b>Day ${p.day}:</b> ${esc(p.action)}
+    <span style="color:#555">(${esc(p.cluster.label)}, impact ${p.cluster.score.toFixed(1)})</span></li>`).join("");
+  const w = window.open("", "_blank");
+  w.document.write(`<!DOCTYPE html><html><head><title>Seller Signal Room report</title>
+    <style>body{font-family:system-ui,sans-serif;margin:40px;color:#111}table{border-collapse:collapse;width:100%}
+    td,th{border:1px solid #ccc;padding:6px 8px;text-align:left;font-size:14px}h1{font-size:22px}</style></head>
+    <body><h1>Seller Signal Room — ${esc(current.name)}</h1>
+    <p>${esc(current.kind || "")} · ${current.reviews.length} reviews · ${current.terms.length} search terms ·
+    Fulfillment: ${fulfillmentMode.toUpperCase()}</p>
+    <h2>Priority board</h2><table><tr><th>Cluster</th><th>Band</th><th>Impact</th><th>Reviews</th>
+    <th>Returns</th><th>Refunds</th><th>Problem clicks</th><th>Zero-order problem spend</th></tr>${rows}</table>
+    <h2>7-day sprint</h2><ol>${days}</ol>
+    <p style="color:#555">Impact = frequency × severity + revenue exposure ÷ 25. Generated locally by Seller Signal Room.</p>
+    <script>window.onload=()=>window.print()<\/script></body></html>`);
+  w.document.close();
+});
+
+/* PNG report: drawn on canvas locally, no library needed */
+$("#exportPng").addEventListener("click", () => {
+  if (!current) return;
+  const plan = sprintPlan(current.board);
+  const lines = [
+    [`Seller Signal Room — ${current.name}`, 30, "#ffb454"],
+    [`${current.reviews.length} reviews · ${current.terms.length} search terms · Fulfillment ${fulfillmentMode.toUpperCase()}`, 18, "#a7b0d4"],
+    ["", 12, "#fff"],
+    ["Priority board", 24, "#eef1ff"],
+    ...current.board.map((c) => [`${c.label}  [${c.band}${c.fbaResponsible ? " · FBA" : ""}]  impact ${c.score.toFixed(1)}  ·  ${c.reviews.length} reviews  ·  ${c.returnCount} returns (${money(c.refunds)})`, 18, "#eef1ff"]),
+    ["", 12, "#fff"],
+    ["7-day sprint", 24, "#eef1ff"],
+    ...plan.map((p) => [`Day ${p.day}: ${p.action}`, 18, "#eef1ff"]),
+  ];
+  const W = 1240, lineH = 34, H = lines.length * lineH + 70;
+  const canvas = document.createElement("canvas");
+  canvas.width = W; canvas.height = H;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = "#0b1020"; ctx.fillRect(0, 0, W, H);
+  let y = 56;
+  for (const [text, size, color] of lines) {
+    ctx.font = `700 ${size}px system-ui, sans-serif`;
+    ctx.fillStyle = color;
+    let line = text;
+    while (ctx.measureText(line).width > W - 80 && line.length > 10) line = line.slice(0, -2);
+    if (line !== text) line = line.slice(0, -1) + "…";
+    ctx.fillText(line, 40, y);
+    y += lineH;
+  }
+  canvas.toBlob((blob) => {
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "seller-signal-room-report.png";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
 });
 
 /* One-click test: fill the import boxes with the sample store's CSVs */
