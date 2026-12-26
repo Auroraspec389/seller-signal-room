@@ -434,7 +434,7 @@ function normalize(kind, rows) {
     } else if (kind === "returns") {
       const reason = [pick(r, "reason_text") || r[guess.text] || "", pick(r, "note")].filter(Boolean).join(" — ");
       if (!reason) continue;
-      out.push({ reason_text: reason, asin: pick(r, "asin"), count: num(pick(r, "count")) || 1,
+      out.push({ reason_text: reason, asin: pick(r, "asin"), product_name: pick(r, "product_name"), count: num(pick(r, "count")) || 1,
         refund_total_usd: num(pick(r, "refund_total_usd")), cluster_id: pick(r, "cluster_id") });
     } else {
       const term = pick(r, "term") || r[guess.text] || "";
