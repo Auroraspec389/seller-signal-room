@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Seller Signal Room — Reviews, Returns, Ads. One Prioritized Board.</title>
 <meta name="description" content="Join marketplace reviews, return reasons, and ad search terms into a prioritized 7-day operations sprint. Deterministic scoring, local-first, $0 to run.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23ffb454'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%230b1020'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -72,7 +73,10 @@
       <input type="file" id="fileTerms" accept=".csv,text/csv">
     </label>
   </div>
-  <button id="runImport" class="btn primary">Analyze my signals</button>
+  <div class="hero-actions">
+    <button id="runImport" class="btn primary">Analyze my signals</button>
+    <button id="fillSample" class="btn ghost" type="button">Fill with sample CSVs to test</button>
+  </div>
   <p id="importMsg" class="fineprint" role="status"></p>
 </section>
 
@@ -89,7 +93,7 @@
     </ul>
   </div>
   <p>Deterministic and inspectable by design: same data, same board, every time.
-  No paid AI API in the core loop, so the demo a judge sees is the product a seller gets.</p>
+  No paid AI API in the core loop, so the demo you try is the product a seller gets.</p>
 </section>
 
 <footer>

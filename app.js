@@ -43,7 +43,7 @@ function analyze(product) {
     const band = c.id === "CL10" ? "amplify" : score >= 100 ? "fix" : score >= 40 ? "week" : "monitor";
     return { ...c, label: tax.label, description: tax.description, severity, freq, exposure, score, band,
              actions: [tax.action_1, tax.action_2, tax.action_3] };
-  }).sort((a, b) => b.score - a.score);
+  }).filter((c) => c.band === "amplify" || c.score > 0).sort((a, b) => b.score - a.score);
   return board;
 }
 
@@ -212,4 +212,18 @@ $("#exportCsv").addEventListener("click", () => {
   const rows = current.board.map((c) => [c.id, `"${c.label}"`, c.band, c.score.toFixed(2),
     c.reviews.length, c.returnCount, c.refunds.toFixed(2), c.problemClicks, c.wastedSpend.toFixed(2)].join(","));
   download("seller-signal-room-board.csv", [head, ...rows].join("\n"), "text/csv");
+});
+
+/* One-click test: fill the import boxes with the sample store's CSVs */
+function toCsv(rows, cols) {
+  const q = (v) => `"${String(v ?? "").replaceAll('"', '""')}"`;
+  return [cols.join(","), ...rows.map((r) => cols.map((c) => q(r[c])).join(","))].join("\n");
+}
+
+$("#fillSample").addEventListener("click", () => {
+  const p = window.SAMPLE_DATA.products[0];
+  $("#inReviews").value = toCsv(p.reviews, ["product_id","review_id","date","rating","title","body","cluster_id"]);
+  $("#inReturns").value = toCsv(p.returns, ["product_id","reason_id","reason_text","count","refund_total_usd","cluster_id"]);
+  $("#inTerms").value = toCsv(p.terms, ["product_id","term_id","term","clicks","spend_usd","orders","revenue_usd","intent","cluster_id"]);
+  $("#importMsg").textContent = "Sample CSVs loaded (NorthLoop TrailFlask 750). Now click Analyze my signals — you should get the same board as the sample store.";
 });
