@@ -1,6 +1,6 @@
 # Seller Signal Room — Team Status Board
 
-Updated: 2026-12-26 09:31 Asia/Shanghai
+Updated: 2026-12-26 11:21 Asia/Shanghai
 Lead: Muse. Relay: Yang. Contributors: Grok (free), Gemini (free), WorkBuddy (free).
 
 ## How collaboration works
@@ -30,6 +30,8 @@ merges into the repo, and issues the next round of prompts. Inbox folders:
 - [x] WorkBuddy: MVP browser QA passed 2026-12-26 (wb-20261226-mvp-qa; board, lanes, sprint, product switch, no console/layout errors)
 - [x] Yang+Muse: repo connected to Amplify in AWS console 2026-12-26 (GitHub access limited to this repo, branch main, framework Other, no database/auth)
 - [x] Amplify production deploy verified live 2026-12-26 at https://seller-signal-room.amplify.app (deployment 04yu6wjckm Succeeded, Active). Note: this is the new Amplify Gen 3 console, which reads amplify.jsonc, not amplify.yml; the first two deploys failed on the default `npm install` before amplify.jsonc was committed. Pushes to main now auto-deploy.
+
+- [x] Polish round 2026-12-26 (Yang testing with real exports): local XLSX import, EN/CN header mapping for SellerSprite/ERP/Amazon Ads/Amazon return reports, return-reason code mapping, search-term aggregation, ads summary line (spend/sales/ACOS/zero-order), refund estimation at modal single-order price from ads report (Yang's choice over list price/AOV). WorkBuddy xlsx QA passed.
 
 ## Decisions log
 - 2026-12-25: Enter AWS Amplify Your Ideas, #workplace-efficiency, Seller Signal Room.

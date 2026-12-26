@@ -18,8 +18,15 @@ prioritized 7-day operations sprint: **Fix now / This week / Monitor**.
 1. Click **Try the sample store** — fictional data loads instantly, no account needed.
 2. See issue clusters with evidence from all three signal types, impact scores with
    the exact formula and inputs shown, and a ranked priority queue.
-3. Or paste/upload your own CSVs (reviews, return reasons, ad search terms).
-   Parsing and analysis happen in your browser; your data never leaves your machine.
+3. Or paste CSVs / upload CSV or XLSX exports (reviews, return reasons, ad
+   search terms) — including SellerSprite review exports, ERP return exports,
+   Amazon return reports, and Amazon Ads search-term reports, with English or
+   Chinese headers. Parsing (including a hand-written local XLSX reader) and
+   analysis happen in your browser; your data never leaves your machine.
+   Search terms are aggregated across dates/campaigns. If the return export
+   has quantity but no refund amount, refunds are estimated at the most
+   common single-order price from the ads report (manual/ASIN price override
+   available), and labelled as estimated.
 4. Export the 7-day sprint as Markdown or CSV.
 
 ## Impact score (deterministic, inspectable)
@@ -28,7 +35,7 @@ prioritized 7-day operations sprint: **Fix now / This week / Monitor**.
 Impact Score = (Signal Frequency × Severity Weight) + (Revenue Exposure USD / 25)
 Signal Frequency  = review count + return count + zero-order problem-term clicks / 20
 Severity Weight   = 1–5 from the published cluster taxonomy
-Revenue Exposure  = cluster refund total + wasted ad spend (zero-order spend)
+Revenue Exposure  = cluster refund total + problem-term spend (zero orders, 10+ clicks)
 ```
 
 Bands: Fix now ≥ 100 · This week 40–99 · Monitor < 40.
