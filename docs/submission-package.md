@@ -27,3 +27,8 @@ Demo video: https://youtu.be/jN6mDwTLcTo
 - Category: #workplace-efficiency
 - Skill proof: docs/agent-toolkit-proof.txt in repo
 - Deadline: 2027-01-16 15:59 Beijing time; internal target 2027-01-13
+
+## Submitted 2026-12-26
+- Video: https://youtu.be/jN6mDwTLcTo (channel Swift Yang)
+- Article: https://builder.aws.com/content/3O0uUcD81d0PQlzx1jJ3AEDBf7K/reviews-returns-ads-one-prioritized-board-building-seller-signal-room-on-aws-amplify
+- Project: https://builder.aws.com/project/3O0u1aNXudOcz9ir8dslZ9JfFxQ/seller-signal-room (status: published)
