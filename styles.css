@@ -86,3 +86,7 @@ footer{border-top:1px solid var(--line);color:var(--muted);padding:28px;text-ali
 .filepick{display:inline-flex;align-items:center;gap:10px;cursor:pointer;position:relative;margin-top:8px}
 .filepick input[type=file]{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}
 .filepick .filename{color:var(--muted);font-size:.9rem}
+
+.weights{display:flex;gap:28px;flex-wrap:wrap;align-items:center;margin:14px 0}
+.weights label{display:flex;gap:10px;align-items:center;color:var(--muted)}
+.weights input[type=range]{accent-color:#ffb454}

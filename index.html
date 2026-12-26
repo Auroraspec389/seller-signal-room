@@ -6,7 +6,7 @@
 <title>Seller Signal Room — Reviews, Returns, Ads. One Prioritized Board.</title>
 <meta name="description" content="Join marketplace reviews, return reasons, and ad search terms into a prioritized 7-day operations sprint. Deterministic scoring, local-first, $0 to run.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23ffb454'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%230b1020'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=23">
+<link rel="stylesheet" href="styles.css?v=24">
 </head>
 <body>
 <header class="topbar">
@@ -60,6 +60,13 @@
   <section id="board">
     <h2 data-i18n="boardH">Priority board</h2>
     <p class="section-note" data-i18n="boardNote">Every score shows its inputs. No black box: frequency × severity + revenue exposure ÷ 25. In FBA mode, delivery and carrier/FC packaging damage are Amazon-logistics issues: they stay visible for reimbursement claims but do not take Fix-now slots.</p>
+    <div class="weights">
+      <label><span data-i18n="wFreq">Frequency weight</span>
+        <input type="range" id="wFreq" min="0" max="2" step="0.1" value="1"><b id="wFreqVal">1.0×</b></label>
+      <label><span data-i18n="wMoney">Money weight</span>
+        <input type="range" id="wMoney" min="0" max="2" step="0.1" value="1"><b id="wMoneyVal">1.0×</b></label>
+      <span class="fineprint" data-i18n="wNote">Drag to re-rank live — the formula stays visible.</span>
+    </div>
     <div id="lanes" class="lanes"></div>
   </section>
 
@@ -129,7 +136,7 @@
   Runs at $0/month on Amplify Basic · Sample data fictional</p>
 </footer>
 
-<script src="data.js?v=23"></script>
-<script src="app.js?v=23"></script>
+<script src="data.js?v=24"></script>
+<script src="app.js?v=24"></script>
 </body>
 </html>

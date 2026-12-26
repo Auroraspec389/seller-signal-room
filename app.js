@@ -10,12 +10,12 @@ const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) =>
 
 /* ---- i18n: UI language switcher (Seller Central language set) ---- */
 const I18N = {
-  en: { lede:"Three consoles, three kinds of noise. Seller Signal Room joins them, clusters the real issues, scores impact with a formula you can inspect, and hands you this week's work in priority order.", fineprint:"Sample data is fictional. Your files are analyzed in your browser and never uploaded.", importNote:"Paste or upload CSV, XLSX, TXT/TSV (Amazon report), ODS or SpreadsheetML files — parsed locally, nothing uploaded. Headers may be in any order and in English, Chinese, Spanish, German, French, Italian, Portuguese or Japanese. Everything runs locally.", boardNote:"Every score shows its inputs. No black box: frequency × severity + revenue exposure ÷ 25. In FBA mode, delivery and packaging damage are Amazon-logistics issues: visible for claims, but they do not take Fix-now slots.", sprintNote:"Generated from the top clusters' playbook actions, sequenced Fix now → This week.", analyze:"Analyze my signals", fillSample:"Fill with sample data to test", chooseFile:"Choose file", reviewsFile:"Reviews file", returnsFile:"Return reasons file", termsFile:"Ad search terms file", navBoard:"Board", navSprint:"7-Day Sprint", navData:"Your Data", navMethod:"Method",
+  en: { wFreq:"Frequency weight", wMoney:"Money weight", wNote:"Drag to re-rank live — the formula stays visible.", copyEvidence:"Copy evidence", lede:"Three consoles, three kinds of noise. Seller Signal Room joins them, clusters the real issues, scores impact with a formula you can inspect, and hands you this week's work in priority order.", fineprint:"Sample data is fictional. Your files are analyzed in your browser and never uploaded.", importNote:"Paste or upload CSV, XLSX, TXT/TSV (Amazon report), ODS or SpreadsheetML files — parsed locally, nothing uploaded. Headers may be in any order and in English, Chinese, Spanish, German, French, Italian, Portuguese or Japanese. Everything runs locally.", boardNote:"Every score shows its inputs. No black box: frequency × severity + revenue exposure ÷ 25. In FBA mode, delivery and packaging damage are Amazon-logistics issues: visible for claims, but they do not take Fix-now slots.", sprintNote:"Generated from the top clusters' playbook actions, sequenced Fix now → This week.", analyze:"Analyze my signals", fillSample:"Fill with sample data to test", chooseFile:"Choose file", reviewsFile:"Reviews file", returnsFile:"Return reasons file", termsFile:"Ad search terms file", navBoard:"Board", navSprint:"7-Day Sprint", navData:"Your Data", navMethod:"Method",
     eyebrow:"For solo sellers & small ops teams", h1:"Reviews, Returns, Ads — One Prioritized Board.",
     trySample:"Try the sample store", useOwn:"Use your own data", boardH:"Priority board",
     sprintH:"Your 7-day sprint", importH:"Bring your own signals", methodH:"Method, in the open",
     fixNow:"Fix now", thisWeek:"This week", monitor:"Monitor", adPlanH:"Ad action plan" },
-  zh: { lede:"三个后台，三种噪音。Seller Signal Room 把它们合并、聚类真正的问题、用可查的公式打分，并按优先级排出你这周的工作。", fineprint:"示例数据为虚构。你的文件只在浏览器本地分析，绝不上传。", importNote:"粘贴或上传 CSV、XLSX、TXT/TSV（亚马逊报告）、ODS 或 SpreadsheetML 文件——本地解析，不上传。表头顺序任意，支持中英西德法意葡日等语言。全部在本地运行。", boardNote:"每个分数都展示输入，没有黑箱：频率 × 严重度 + 收入敞口 ÷ 25。FBA 模式下，配送与包装破损属于亚马逊物流问题：保留可见用于索赔，但不占立即修复名额。", sprintNote:"由排名靠前聚类的行动手册生成，按立即修复 → 本周处理排序。", analyze:"分析我的数据", fillSample:"用示例数据填充测试", chooseFile:"选择文件", reviewsFile:"评论文件", returnsFile:"退货原因文件", termsFile:"广告搜索词文件", navBoard:"看板", navSprint:"7天冲刺", navData:"你的数据", navMethod:"方法",
+  zh: { wFreq:"频率权重", wMoney:"金额权重", wNote:"拖动实时重排——公式始终可见。", copyEvidence:"复制证据摘要", lede:"三个后台，三种噪音。Seller Signal Room 把它们合并、聚类真正的问题、用可查的公式打分，并按优先级排出你这周的工作。", fineprint:"示例数据为虚构。你的文件只在浏览器本地分析，绝不上传。", importNote:"粘贴或上传 CSV、XLSX、TXT/TSV（亚马逊报告）、ODS 或 SpreadsheetML 文件——本地解析，不上传。表头顺序任意，支持中英西德法意葡日等语言。全部在本地运行。", boardNote:"每个分数都展示输入，没有黑箱：频率 × 严重度 + 收入敞口 ÷ 25。FBA 模式下，配送与包装破损属于亚马逊物流问题：保留可见用于索赔，但不占立即修复名额。", sprintNote:"由排名靠前聚类的行动手册生成，按立即修复 → 本周处理排序。", analyze:"分析我的数据", fillSample:"用示例数据填充测试", chooseFile:"选择文件", reviewsFile:"评论文件", returnsFile:"退货原因文件", termsFile:"广告搜索词文件", navBoard:"看板", navSprint:"7天冲刺", navData:"你的数据", navMethod:"方法",
     eyebrow:"为个人卖家与小型运营团队而作", h1:"评论、退货、广告 — 一块优先级看板。",
     trySample:"试用示例店铺", useOwn:"使用我自己的数据", boardH:"优先级看板",
     sprintH:"你的7天冲刺计划", importH:"导入你的数据", methodH:"方法，完全公开",
@@ -25,7 +25,7 @@ const I18N = {
     trySample:"試用範例店鋪", useOwn:"使用我自己的資料", boardH:"優先級看板",
     sprintH:"你的7天衝刺計畫", importH:"匯入你的資料", methodH:"方法，完全公開",
     fixNow:"立即修復", thisWeek:"本週處理", monitor:"觀察", adPlanH:"廣告行動方案" },
-  es: { lede:"Tres consolas, tres tipos de ruido. Seller Signal Room los une, agrupa los problemas reales, puntúa el impacto con una fórmula que puedes inspeccionar y te entrega el trabajo de la semana por prioridad.", fineprint:"Los datos de ejemplo son ficticios. Tus archivos se analizan en tu navegador y nunca se suben.", importNote:"Pega o sube archivos CSV, XLSX, TXT/TSV (informe de Amazon), ODS o SpreadsheetML: se procesan localmente, nada se sube. Los encabezados pueden estar en cualquier orden y en inglés, chino, español, alemán, francés, italiano, portugués o japonés. Todo funciona localmente.", boardNote:"Cada puntuación muestra sus entradas. Sin caja negra: frecuencia × severidad + exposición de ingresos ÷ 25. En modo FBA, la entrega y el daño de embalaje son de logística de Amazon: visibles para reclamaciones, sin ocupar «Corregir ya».", sprintNote:"Generado desde las acciones de los principales grupos, en orden Corregir ya → Esta semana.", analyze:"Analizar mis datos", fillSample:"Rellenar con datos de ejemplo", chooseFile:"Elegir archivo", reviewsFile:"Archivo de reseñas", returnsFile:"Archivo de devoluciones", termsFile:"Archivo de términos publicitarios", navBoard:"Tablero", navSprint:"Plan de 7 días", navData:"Tus datos", navMethod:"Método",
+  es: { wFreq:"Peso de frecuencia", wMoney:"Peso monetario", wNote:"Arrastra para reordenar en vivo.", copyEvidence:"Copiar evidencia", lede:"Tres consolas, tres tipos de ruido. Seller Signal Room los une, agrupa los problemas reales, puntúa el impacto con una fórmula que puedes inspeccionar y te entrega el trabajo de la semana por prioridad.", fineprint:"Los datos de ejemplo son ficticios. Tus archivos se analizan en tu navegador y nunca se suben.", importNote:"Pega o sube archivos CSV, XLSX, TXT/TSV (informe de Amazon), ODS o SpreadsheetML: se procesan localmente, nada se sube. Los encabezados pueden estar en cualquier orden y en inglés, chino, español, alemán, francés, italiano, portugués o japonés. Todo funciona localmente.", boardNote:"Cada puntuación muestra sus entradas. Sin caja negra: frecuencia × severidad + exposición de ingresos ÷ 25. En modo FBA, la entrega y el daño de embalaje son de logística de Amazon: visibles para reclamaciones, sin ocupar «Corregir ya».", sprintNote:"Generado desde las acciones de los principales grupos, en orden Corregir ya → Esta semana.", analyze:"Analizar mis datos", fillSample:"Rellenar con datos de ejemplo", chooseFile:"Elegir archivo", reviewsFile:"Archivo de reseñas", returnsFile:"Archivo de devoluciones", termsFile:"Archivo de términos publicitarios", navBoard:"Tablero", navSprint:"Plan de 7 días", navData:"Tus datos", navMethod:"Método",
     eyebrow:"Para vendedores independientes y equipos pequeños", h1:"Reseñas, devoluciones, anuncios — un tablero priorizado.",
     trySample:"Probar la tienda de ejemplo", useOwn:"Usar mis datos", boardH:"Tablero de prioridades",
     sprintH:"Tu plan de 7 días", importH:"Importa tus datos", methodH:"Método, transparente",
@@ -92,6 +92,7 @@ function applyLang() {
 const TAX = Object.fromEntries(window.SAMPLE_DATA.taxonomy.map((t) => [t.cluster_id, t]));
 let current = null;
 let lastAdPlan = null;
+const weights = { freq: 1, money: 1 };
 let fulfillmentMode = "fba"; // {name, kind, reviews, returns, terms, board}
 
 function analyze(product) {
@@ -123,7 +124,7 @@ function analyze(product) {
     const severity = Number(tax.severity_weight);
     const freq = c.reviews.length + c.returnCount + c.problemClicks / 20;
     const exposure = c.refunds + c.wastedSpend;
-    const score = freq * severity + exposure / 25;
+    const score = freq * severity * weights.freq + (exposure / 25) * weights.money;
     const fbaResponsible = fulfillmentMode === "fba" && (c.id === "CL03" || c.id === "CL08");
     const band = c.id === "CL10" ? "amplify" : fbaResponsible ? "monitor"
       : score >= 100 ? "fix" : score >= 40 ? "week" : "monitor";
@@ -177,6 +178,7 @@ function card(c) {
       <strong>Total ${c.score.toFixed(1)}</strong></p>
       <p>${esc(c.description)}</p>
       <ul>${c.actions.map((a) => `<li>${esc(a)}</li>`).join("")}</ul>
+      <button class="btn small copy-evidence" data-cluster="${c.id}">${t("copyEvidence")}</button>
     </details>
   </article>`;
 }
@@ -942,3 +944,29 @@ $("#langSel").addEventListener("change", (e) => {
   if (current) render(current);
 });
 applyLang();
+
+for (const [id, key] of [["#wFreq", "freq"], ["#wMoney", "money"]]) {
+  $(id).addEventListener("input", (e) => {
+    weights[key] = Number(e.target.value);
+    $(id + "Val").textContent = weights[key].toFixed(1) + "×";
+    if (current) { current.board = buildBoard(current); render(current); }
+  });
+}
+document.addEventListener("click", (e) => {
+  const btn = e.target.closest(".copy-evidence");
+  if (!btn || !current) return;
+  const c = current.board.find((x) => x.id === btn.dataset.cluster);
+  if (!c) return;
+  const worst = [...c.reviews].sort((x, y) => x.rating - y.rating)[0];
+  const text = [
+    `${c.label} — impact ${c.score.toFixed(1)} (${c.band})`,
+    `Evidence: ${c.reviews.length} reviews, ${c.returnCount} returns (${money(c.refunds)} refunds), ${c.problemClicks} problem clicks, ${money(c.wastedSpend)} zero-order problem spend.`,
+    `Score: frequency ${c.freq.toFixed(2)} x severity ${c.severity} x ${weights.freq} + exposure ${money(c.exposure)} / 25 x ${weights.money} = ${c.score.toFixed(1)}.`,
+    worst ? `Worst review: "${worst.title}" — ${worst.body}` : "",
+    `Actions: ${c.actions.join(" | ")}`,
+  ].filter(Boolean).join("\n");
+  navigator.clipboard.writeText(text).then(() => {
+    btn.textContent = "Copied ✓";
+    setTimeout(() => { btn.textContent = t("copyEvidence"); }, 1600);
+  });
+});
