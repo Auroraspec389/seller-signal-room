@@ -6,7 +6,7 @@
 <title>Seller Signal Room — Reviews, Returns, Ads. One Prioritized Board.</title>
 <meta name="description" content="Join marketplace reviews, return reasons, and ad search terms into a prioritized 7-day operations sprint. Deterministic scoring, local-first, $0 to run.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='50' r='42' fill='%23ffb454'/%3E%3Ccircle cx='50' cy='50' r='16' fill='%230b1020'/%3E%3C/svg%3E">
-<link rel="stylesheet" href="styles.css?v=21">
+<link rel="stylesheet" href="styles.css?v=22">
 </head>
 <body>
 <header class="topbar">
@@ -79,17 +79,17 @@
   <p class="section-note">Paste or upload CSV, XLSX, TXT/TSV (Amazon report), ODS or SpreadsheetML files — parsed locally, no library, nothing uploaded. Headers may be in any order and in English, Chinese, Spanish, German, French, Italian, Portuguese or Japanese. Reviews without a <code>cluster_id</code> column are
   clustered by the published keyword taxonomy. Everything runs locally.</p>
   <div class="import-grid">
-    <label>Reviews file
+    <label><span data-i18n="reviewsFile">Reviews file</span>
       <textarea id="inReviews" rows="6" spellcheck="false" placeholder="product_id,review_id,date,rating,title,body,cluster_id"></textarea>
-      <input type="file" id="fileReviews" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain">
+      <span class="filepick"><span class="btn small" data-i18n="chooseFile">Choose file</span><input type="file" id="fileReviews" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain"><span class="filename" id="fileReviewsName"></span></span>
     </label>
-    <label>Return reasons file
+    <label><span data-i18n="returnsFile">Return reasons file</span>
       <textarea id="inReturns" rows="6" spellcheck="false" placeholder="product_id,reason_id,reason_text,count,refund_total_usd,cluster_id"></textarea>
-      <input type="file" id="fileReturns" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain">
+      <span class="filepick"><span class="btn small" data-i18n="chooseFile">Choose file</span><input type="file" id="fileReturns" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain"><span class="filename" id="fileReturnsName"></span></span>
     </label>
-    <label>Ad search terms file
+    <label><span data-i18n="termsFile">Ad search terms file</span>
       <textarea id="inTerms" rows="6" spellcheck="false" placeholder="product_id,term_id,term,clicks,spend_usd,orders,revenue_usd,intent,cluster_id"></textarea>
-      <input type="file" id="fileTerms" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain">
+      <span class="filepick"><span class="btn small" data-i18n="chooseFile">Choose file</span><input type="file" id="fileTerms" accept=".csv,.tsv,.txt,.tab,.xlsx,.xlsm,.ods,.xml,text/csv,text/tab-separated-values,text/plain"><span class="filename" id="fileTermsName"></span></span>
     </label>
   </div>
   <div class="import-grid">
@@ -129,7 +129,7 @@
   Runs at $0/month on Amplify Basic · Sample data fictional</p>
 </footer>
 
-<script src="data.js?v=21"></script>
-<script src="app.js?v=21"></script>
+<script src="data.js?v=22"></script>
+<script src="app.js?v=22"></script>
 </body>
 </html>
