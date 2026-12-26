@@ -151,9 +151,9 @@ function parseCsv(text) {
   return rows.slice(1).map((r) => Object.fromEntries(head.map((h, i) => [h, (r[i] ?? "").trim()])));
 }
 
-function clusterByKeywords(text) {
+function clusterByKeywords(text, fallback = "CL10") {
   const hay = text.toLowerCase();
-  let best = "CL10", bestHits = 0;
+  let best = fallback, bestHits = 0;
   for (const t of window.SAMPLE_DATA.taxonomy) {
     const hits = t.keywords.split(";").filter((k) => hay.includes(k.trim().toLowerCase())).length;
     if (hits > bestHits) { bestHits = hits; best = t.cluster_id; }
@@ -176,7 +176,7 @@ $("#trySample").addEventListener("click", () => {
 
 /* --- Import: CSV paste/upload + XLSX upload, all parsed locally --- */
 const ALIASES = {
-  rating: ["rating","stars","star rating","review rating","评分","星级","星级评分"],
+  rating: ["rating","star","stars","star rating","review rating","评分","星级","星级评分"],
   title: ["title","review title","headline","标题","评论标题"],
   body: ["body","review","review text","review body","content","comment","评论","评论内容","内容","评价"],
   reason_text: ["reason_text","reason","return reason","return reasons","reason text","退货原因","原因","退款原因"],
@@ -185,10 +185,11 @@ const ALIASES = {
   term: ["term","search term","customer search term","keyword","query","搜索词","客户搜索词","关键词"],
   clicks: ["clicks","click","点击","点击量","点击次数"],
   spend_usd: ["spend_usd","spend","cost","ad spend","花费","支出","广告花费","费用"],
-  orders: ["orders","order","purchases","conversions","订单","订单量","购买量","转化"],
-  revenue_usd: ["revenue_usd","revenue","sales","销售额","收入"],
+  orders: ["orders","order","purchases","conversions","7天总订单数","总订单数","订单","订单量","购买量","转化"],
+  revenue_usd: ["revenue_usd","revenue","sales","7天总销售额","总销售额","销售额","收入"],
   cluster_id: ["cluster_id","cluster","分类"],
   intent: ["intent","意图"],
+  note: ["note","buyer note","buyer comment","买家退货备注","买家备注","备注"],
 };
 const normKey = (k) => String(k).toLowerCase().replace(/[\s_\-()（）]/g, "");
 function pick(row, field) {
@@ -207,7 +208,7 @@ function normalize(kind, rows) {
       if (!title && !body) continue;
       out.push({ title, body, rating: num(pick(r, "rating")), cluster_id: pick(r, "cluster_id") });
     } else if (kind === "returns") {
-      const reason = pick(r, "reason_text");
+      const reason = [pick(r, "reason_text"), pick(r, "note")].filter(Boolean).join(" — ");
       if (!reason) continue;
       out.push({ reason_text: reason, count: num(pick(r, "count")) || 1,
         refund_total_usd: num(pick(r, "refund_total_usd")), cluster_id: pick(r, "cluster_id") });
@@ -312,10 +313,23 @@ $("#runImport").addEventListener("click", () => {
     $("#importMsg").textContent = "No usable rows found. Check the header row (e.g. rating/title/body, reason/count/refund, search term/clicks/spend/orders) — or click Fill with sample CSVs to test.";
     return;
   }
-  for (const r of reviews) if (!TAX[r.cluster_id]) r.cluster_id = clusterByKeywords(`${r.title || ""} ${r.body || ""}`);
-  for (const r of returns) if (!TAX[r.cluster_id]) r.cluster_id = clusterByKeywords(r.reason_text || "");
+  const RETURN_CODES = {
+    DEFECTIVE: "CL02", QUALITY_UNACCEPTABLE: "CL02", CUSTOMER_DAMAGED: "CL02",
+    DAMAGED_BY_CARRIER: "CL03", DAMAGED_BY_FC: "CL03", MISSING_PARTS: "CL03",
+    ORDERED_WRONG_ITEM: "CL01", APPAREL_TOO_LARGE: "CL01", APPAREL_TOO_SMALL: "CL01",
+    NOT_AS_DESCRIBED: "CL07", UNWANTED_ITEM: "CL07",
+    UNDELIVERABLE_UNKNOWN: "CL08", UNDELIVERABLE_REFUSED: "CL08",
+    MISSED_ESTIMATED_DELIVERY: "CL08", NEVER_ARRIVED: "CL08",
+    FOUND_BETTER_PRICE: "CL09",
+  };
+  for (const r of reviews) if (!TAX[r.cluster_id])
+    r.cluster_id = clusterByKeywords(`${r.title || ""} ${r.body || ""}`, r.rating >= 4 ? "CL10" : "CL02");
+  for (const r of returns) if (!TAX[r.cluster_id]) {
+    const code = (r.reason_text || "").split(" ")[0].toUpperCase();
+    r.cluster_id = RETURN_CODES[code] || clusterByKeywords(r.reason_text || "", "CL08");
+  }
   for (const t of terms) {
-    if (!TAX[t.cluster_id]) t.cluster_id = clusterByKeywords(t.term || "");
+    if (!TAX[t.cluster_id]) t.cluster_id = clusterByKeywords(t.term || "", t.orders > 0 ? "CL10" : "CL07");
     if (!t.intent) t.intent = t.cluster_id === "CL10" ? "buy" : "problem";
   }
   $("#importMsg").textContent = `Analyzed locally: ${reviews.length} reviews, ${returns.length} return rows, ${terms.length} search terms. Nothing was uploaded.`;
