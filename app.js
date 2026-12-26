@@ -573,7 +573,13 @@ for (const [fileId, areaId] of [["#fileReviews", "#inReviews"], ["#fileReturns",
   });
 }
 
-$("#runImport").addEventListener("click", async () => {
+$("#runImport").addEventListener("click", () => {
+  runImport().catch((err) => {
+    $("#importMsg").textContent = `Analyze failed: ${err.message}. Please screenshot this message.`;
+    $("#importMsg").scrollIntoView({ behavior: "smooth", block: "center" });
+  });
+});
+async function runImport() {
   $("#importMsg").textContent = "Analyzing locally...";
   // If a file was chosen but its box is still empty (parse raced the click),
   // read the file now instead of analyzing nothing.
@@ -595,6 +601,7 @@ $("#runImport").addEventListener("click", async () => {
     $("#importMsg").textContent = "One box contains binary data (an .xlsx read as text). Please re-upload the .xlsx file with the file picker, or paste CSV text instead.";
     return;
   }
+  $("#importMsg").textContent = "Parsing tables locally...";
   const parsed = raw.map((x) => parseCsv(x));
   const reviews = normalize("reviews", parsed[0]);
   const returns = normalize("returns", parsed[1]);
@@ -684,9 +691,10 @@ $("#runImport").addEventListener("click", async () => {
     <table>${mapRow("Reviews", parsed[0], ["title", "body", "rating"])}
     ${mapRow("Returns", parsed[1], ["reason_text", "count", "refund_total_usd"])}
     ${mapRow("Search terms", parsed[2], ["term", "clicks", "spend_usd", "orders", "revenue_usd"])}</table>`;
+  $("#importMsg").textContent = "Building board...";
   renderTabs("");
   render({ name: "Your product", kind: "Imported data", reviews, returns, terms, refundEstimated, refundSource });
-});
+}
 
 $("#exportMd").addEventListener("click", () => {
   if (!current) return;
